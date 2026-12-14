@@ -6,4 +6,5 @@ export default defineConfig({
   output: 'static',
   site: process.env.SITE_URL || 'https://mdc-web.vercel.app',
   trailingSlash: 'always',
+  build: { inlineStylesheets: 'always' }, // CSS-ийг HTML дотор шахаж оруулна — эхний дэлгэц хурдан
 });

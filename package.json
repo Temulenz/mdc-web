@@ -9,6 +9,8 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@fontsource/inter-tight": "5.2.7",
+    "@fontsource/jetbrains-mono": "5.2.7",
     "astro": "5.18.2"
   }
 }

@@ -12,7 +12,7 @@
 - `src/layouts/Base.astro` — толгой, цэс, хөл
 - `src/pages/` — index, projects/, projects/[slug], meetups, about, contact
 - `src/content/projects/*.md` — төсөл бүр нэг Markdown файл (талбарууд: `src/content.config.ts`)
-- `public/styles.css`, `public/app.js` — загвар ба хөдөлгөөн
+- `src/styles/global.css` (загвар, Astro автоматаар шахна), `public/app.js` (хөдөлгөөн)
 - `content/` — Drive-аас татсан эх бичвэр (лавлагаа), `backup/` — хуучин хувилбарууд
 
 ## Өгөгдлийн сан (back-end)

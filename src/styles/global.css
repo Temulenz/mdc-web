@@ -769,3 +769,8 @@ body { background: var(--bg); color: var(--text); }
 .hero-404 { min-height: calc(100svh - 80px); display: flex; align-items: center; }
 .hero-404 .hero-inner > * { max-width: min(560px, 50%); }
 @media (max-width: 900px) { .hero-404 .hero-inner > * { max-width: 100%; } }
+
+/* LCP: тайлбар бичвэр шууд харагдана (зөвхөн бага зэрэг дээш гулсана) */
+.hero-lead { opacity: 1; animation-name: heroSlide; animation-delay: .15s; }
+@keyframes heroSlide { from { transform: translateY(16px); } to { transform: none; } }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

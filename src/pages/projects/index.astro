@@ -11,6 +11,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     <p class="lead-sm">Нээлттэй засаглал, хотын судалгаа, боловсролын чиглэлээр өгөгдөлд тулгуурлан хэрэгжүүлсэн төслүүд.</p>
   </section>
   <section class="container section-tight">
+    <h2 class="sr-only">Бүх төсөл</h2>
     <div class="chips" role="group" aria-label="Төслийг ангиллаар шүүх" id="projectFilters">
       <button type="button" class="chip is-active" data-filter="all">Бүгд</button>
       <button type="button" class="chip" data-filter="gov">Засаглал</button>
