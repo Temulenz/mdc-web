@@ -15,8 +15,6 @@ const stats = [
   { n: 165, s: '+', t: '165+', d: 'оролцогч · 2023', c: 'var(--logo-yellow)' },
   { n: 6, s: '', t: '6', d: 'уулзалт · 2024', c: 'var(--logo-magenta)' },
 ];
-const meetupsPerPage = 4;
-const meetupPageCount = Math.ceil(meetups.length / meetupsPerPage);
 ---
 <Base title="Сар бүрийн уулзалт">
   <section class="page-head container">
@@ -39,11 +37,11 @@ const meetupPageCount = Math.ceil(meetups.length / meetupsPerPage);
 
   <section class="container section-tight">
     <div class="shead">
-      <h2 class="h2 m-0">Уулзалтын <span class="dim">сэдвүүд</span></h2>
+      <h2 class="h2 m-0" id="meetupHeading">Уулзалтын <span class="dim">сэдвүүд</span></h2>
     </div>
-    <ol class="icon-cards meetup-grid" id="meetupGrid">
+    <ol class="meetup-grid" id="meetupGrid" tabindex="0" aria-labelledby="meetupHeading">
       {meetups.map((meetup) => (
-        <li class="meetup-item" data-meetup data-year={meetup.year}>
+        <li class="meetup-item">
           <Card className="meetup-card h-full p-6">
             <div class="meetup-meta">
               <span class="meetup-number">#{String(meetup.number).padStart(2, '0')} Data Meetup</span>
@@ -63,17 +61,10 @@ const meetupPageCount = Math.ceil(meetups.length / meetupsPerPage);
         </li>
       ))}
     </ol>
-    <div class="meetup-pager" role="navigation" aria-label="Уулзалтын жагсаалтын хуудас">
-      <button class="meetup-pager-arrow" type="button" id="meetupPrevious" aria-label="Өмнөх картууд"><ChevronLeft className="size-4" /></button>
-      <div class="meetup-pager-center">
-        <p id="meetupPage" aria-live="polite"></p>
-        <div class="meetup-page-links" aria-label="Хуудсыг сонгох">
-          {Array.from({ length: meetupPageCount }, (_, index) => <button type="button" class="meetup-page-dot" data-meetup-page={index} aria-label={`${index + 1}-р хуудас`} aria-current={index === 0 ? 'page' : undefined}>{String(index + 1).padStart(2, '0')}</button>)}
-        </div>
-      </div>
-      <button class="meetup-pager-arrow" type="button" id="meetupNext" aria-label="Дараагийн картууд"><ChevronRight className="size-4" /></button>
+    <div class="meetup-slider-controls" id="meetupSliderControls" role="group" aria-label="Уулзалтын картыг гүйлгэх" hidden>
+      <button type="button" id="meetupPrevious" aria-controls="meetupGrid" aria-label="Өмнөх картууд"><ChevronLeft className="size-4" /></button>
+      <button type="button" id="meetupNext" aria-controls="meetupGrid" aria-label="Дараагийн картууд"><ChevronRight className="size-4" /></button>
     </div>
-    <p id="meetupStatus" class="sr-only" aria-live="polite"></p>
   </section>
 
   <section class="container section-tight">

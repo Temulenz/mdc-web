@@ -260,38 +260,31 @@ function initNetworks() {
 
 function initMeetups() {
   const grid = document.getElementById('meetupGrid');
-  if (!grid) return;
-  const items = [...grid.querySelectorAll('[data-meetup]')];
+  const controls = document.getElementById('meetupSliderControls');
   const previous = document.getElementById('meetupPrevious');
   const next = document.getElementById('meetupNext');
-  const pageLabel = document.getElementById('meetupPage');
-  const status = document.getElementById('meetupStatus');
-  const pageButtons = [...document.querySelectorAll('[data-meetup-page]')];
-  const perPage = 4;
-  let page = 0;
+  if (!grid || !controls || !previous || !next) return;
 
-  const render = () => {
-    const pageCount = Math.ceil(items.length / perPage);
-    page = Math.max(0, Math.min(page, pageCount - 1));
-    items.forEach((item, index) => { item.hidden = index < page * perPage || index >= (page + 1) * perPage; });
-    const start = page * perPage + 1;
-    const end = Math.min((page + 1) * perPage, items.length);
-    if (pageLabel) pageLabel.textContent = `${start}–${end} / ${items.length}`;
-    if (status) status.textContent = `${page + 1}-р хуудас: ${items.slice(page * perPage, (page + 1) * perPage).length} уулзалт`;
-    if (previous) previous.disabled = page === 0;
-    if (next) next.disabled = page === pageCount - 1;
-    pageButtons.forEach((button, index) => {
-      const current = index === page;
-      button.classList.toggle('is-current', current);
-      if (current) button.setAttribute('aria-current', 'page');
-      else button.removeAttribute('aria-current');
+  const updateControls = () => {
+    const maxScroll = grid.scrollWidth - grid.clientWidth;
+    controls.hidden = maxScroll <= 1;
+    previous.disabled = grid.scrollLeft <= 1;
+    next.disabled = grid.scrollLeft >= maxScroll - 1;
+  };
+
+  const slide = (direction) => {
+    const gap = parseFloat(getComputedStyle(grid).columnGap);
+    grid.scrollBy({
+      left: direction * (grid.clientWidth + gap),
+      behavior: prefersReducedMotion ? 'instant' : 'smooth',
     });
   };
 
-  previous?.addEventListener('click', () => { page -= 1; render(); });
-  next?.addEventListener('click', () => { page += 1; render(); });
-  pageButtons.forEach((button) => button.addEventListener('click', () => { page = Number(button.dataset.meetupPage); render(); }));
-  render();
+  previous.addEventListener('click', () => slide(-1));
+  next.addEventListener('click', () => slide(1));
+  grid.addEventListener('scroll', updateControls, { passive: true });
+  window.addEventListener('resize', updateControls);
+  updateControls();
 }
 
 /* ---------- 7. Тоон үзүүлэлтийн анимаци ---------- */
@@ -389,7 +382,7 @@ function initTicker() {
 function initReveal() {
   const groups = [
     '.section-head', '.project', '.stats .stat', '.row-list li', '.split > *', '.cta-band',
-    '.vm-card', '.values li', '.founder', '.contact-grid > *', '.h2', '.meetup-grid', '.prose > *', '.next-project', '.chart', '.figure',
+    '.vm-card', '.values li', '.founder', '.contact-grid > *', '.h2', '.prose > *', '.next-project', '.chart', '.figure',
     '[data-reveal]',
   ];
   const els = [];
