@@ -266,6 +266,7 @@ function initMeetups() {
   const next = document.getElementById('meetupNext');
   const pageLabel = document.getElementById('meetupPage');
   const status = document.getElementById('meetupStatus');
+  const pageButtons = [...document.querySelectorAll('[data-meetup-page]')];
   const perPage = 4;
   let page = 0;
 
@@ -273,14 +274,23 @@ function initMeetups() {
     const pageCount = Math.ceil(items.length / perPage);
     page = Math.max(0, Math.min(page, pageCount - 1));
     items.forEach((item, index) => { item.hidden = index < page * perPage || index >= (page + 1) * perPage; });
-    if (pageLabel) pageLabel.textContent = `${page + 1} / ${pageCount}`;
+    const start = page * perPage + 1;
+    const end = Math.min((page + 1) * perPage, items.length);
+    if (pageLabel) pageLabel.textContent = `${start}–${end} / ${items.length}`;
     if (status) status.textContent = `${page + 1}-р хуудас: ${items.slice(page * perPage, (page + 1) * perPage).length} уулзалт`;
     if (previous) previous.disabled = page === 0;
     if (next) next.disabled = page === pageCount - 1;
+    pageButtons.forEach((button, index) => {
+      const current = index === page;
+      button.classList.toggle('is-current', current);
+      if (current) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    });
   };
 
   previous?.addEventListener('click', () => { page -= 1; render(); });
   next?.addEventListener('click', () => { page += 1; render(); });
+  pageButtons.forEach((button) => button.addEventListener('click', () => { page = Number(button.dataset.meetupPage); render(); }));
   render();
 }
 
