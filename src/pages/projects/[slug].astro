@@ -2,6 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import ProjectCover from '../../components/ProjectCover.astro';
 import MediaList from '../../components/MediaList.astro';
+import { Badge } from '@/components/ui/badge';
+import { Card } from '@/components/ui/card';
+import { ArrowLeft, ArrowUpRight, CalendarDays } from 'lucide-react';
 import { getCollection, render } from 'astro:content';
 export async function getStaticPaths() {
   const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -13,20 +16,28 @@ const { Content } = await render(p);
 <Base title={p.data.short} description={p.data.summary}>
   <article>
     <header class="page-head container">
-      <a href="/projects/" class="back-link"><span aria-hidden="true">←</span> Бүх төсөл</a>
-      <div class="project-meta"><span class="project-tag">{p.data.tag}</span><span class="project-period">{p.data.period}</span></div>
+      <a href="/projects/" class="back-link"><ArrowLeft className="size-4" />Бүх төсөл</a>
+      <div class="flex flex-wrap items-center gap-2 mb-5">
+        <Badge variant="secondary">{p.data.tag}</Badge>
+        <Badge variant="outline"><CalendarDays />{p.data.period}</Badge>
+      </div>
       <h1 class="page-title project-page-title">{p.data.title}</h1>
       <p class="lead-sm">{p.data.summary}</p>
     </header>
-    <div class="container project-hero"><ProjectCover kind={p.data.cover} image={p.data.coverImage} alt={p.data.short} /></div>
+    <div class="container project-hero"><Card className="p-2"><ProjectCover kind={p.data.cover} image={p.data.coverImage} alt={p.data.short} /></Card></div>
     {p.data.media.length > 0 && <section class="container media-section" aria-label="Инфографик ба зураг"><MediaList items={p.data.media} /></section>}
     <div class="container prose-wrap">
       <div class="prose"><Content /></div>
     </div>
     <nav class="container next-project" aria-label="Дараагийн төсөл">
-      <a href={`/projects/${next.id}/`}>
-        <span class="label"><span>→</span>Дараагийн төсөл</span>
-        <span class="next-title">{next.data.short}</span>
+      <a href={`/projects/${next.id}/`} class="group block">
+        <Card className="next-card flex-row items-center justify-between gap-6 px-6 md:px-8">
+          <span class="grid gap-2">
+            <span class="text-sm text-muted-foreground">Дараагийн төсөл</span>
+            <span class="next-title">{next.data.short}</span>
+          </span>
+          <span class="pcard-arrow" aria-hidden="true"><ArrowUpRight className="size-4" /></span>
+        </Card>
       </a>
     </nav>
   </article>

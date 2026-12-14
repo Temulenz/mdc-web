@@ -1,0 +1,226 @@
+/* ==========================================================
+   v8 — shadcn/ui карт, bento, шинэ хэсгийн гарчиг
+   Карт: src/components/ui/card.tsx (.ui-card). Өнгө: зөвхөн цэг, зураас, графикт.
+   ========================================================== */
+/* Tailwind-ийн .container utility-г дарж, манай хэмжээг сэргээнэ */
+.container { width: min(1280px, 100% - 48px); max-width: none; margin-inline: auto; padding-inline: 0; }
+@media (max-width: 600px) { .container { width: calc(100% - 32px); } }
+
+:root { --card-bg: #151C2C; --card-bg-2: #111725; --card-line: rgba(255,255,255,.08); --card-line-hi: rgba(255,255,255,.16); }
+
+/* ---------- карт ---------- */
+.ui-card {
+  background: linear-gradient(180deg, var(--card-bg) 0%, var(--card-bg-2) 100%);
+  border-color: var(--card-line);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 1px 2px rgba(0,0,0,.3);
+  isolation: isolate; overflow: hidden;
+  transition: border-color .3s, transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s;
+}
+/* хулганы араас гэрэлтэх (app.js: initSpotlight) */
+.ui-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .35s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,.07), transparent 60%);
+}
+/* холбоостой карт: hover үед логоны өнгөт хүрээ */
+.ui-card::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), var(--logo-cyan), var(--logo-blue) 30%, var(--logo-magenta) 55%, transparent 75%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  transition: opacity .35s;
+}
+.ui-card:hover::before { opacity: 1; }
+a:hover > .ui-card::after, a:focus-visible > .ui-card::after { opacity: .9; }
+a:hover > .ui-card { transform: translateY(-3px); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 18px 40px -18px rgba(0,0,0,.7); }
+a:focus-visible { outline-offset: 4px; border-radius: 20px; }
+
+/* сумтай дугуй — hover үед эргэнэ */
+.pcard-arrow {
+  display: inline-grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 999px;
+  border: 1px solid var(--card-line-hi); color: var(--text);
+  transition: background .3s, color .3s, transform .4s cubic-bezier(.2,.8,.2,1), border-color .3s;
+}
+a:hover .pcard-arrow { background: #fff; color: var(--bg); border-color: #fff; transform: rotate(45deg); }
+
+.icon-tile {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
+  background: rgba(255,255,255,.04); border: 1px solid var(--card-line); color: #fff;
+}
+.icon-tile svg { width: 20px; height: 20px; stroke-width: 1.75; }
+
+/* ---------- хэсгийн гарчиг ---------- */
+.shead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 32px; margin-bottom: clamp(28px, 3.5vw, 44px); }
+.shead-main { display: grid; gap: 16px; justify-items: start; }
+.shead-badge { font-size: 13px; padding: 5px 12px; gap: 8px; background: rgba(255,255,255,.02); }
+.dot { width: 7px; height: 7px; border-radius: 99px; background: var(--dot, #fff); box-shadow: 0 0 12px var(--dot, #fff); }
+.shead .lead-sm { margin: 4px 0 0; }
+.shead-link {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px;
+  border: 1px solid var(--card-line-hi); font-size: 14px; font-weight: 600; color: #fff; transition: background .25s, border-color .25s;
+}
+.shead-link svg { transition: transform .25s; }
+.shead-link:hover { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.3); }
+.shead-link:hover svg { transform: translateX(3px); }
+
+/* ---------- hero ---------- */
+.hero-pill {
+  display: inline-flex; align-items: center; gap: 10px; margin: 0 0 28px; padding: 6px 14px 6px 10px;
+  border: 1px solid var(--card-line-hi); border-radius: 999px; background: rgba(15,20,32,.55);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font-size: 13.5px; font-weight: 500; color: var(--tag);
+  opacity: 0; transform: translateY(16px); animation: heroIn .8s .05s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.pulse { position: relative; width: 8px; height: 8px; border-radius: 99px; background: var(--logo-mint); animation: pulseHue 6s linear infinite; }
+.pulse::after { content: ""; position: absolute; inset: -4px; border-radius: inherit; border: 1.5px solid currentColor; color: var(--logo-mint); animation: pulseRing 2s ease-out infinite; }
+@keyframes pulseRing { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.8); opacity: 0; } }
+@keyframes pulseHue { 0%,100% { background: var(--logo-mint); } 25% { background: var(--logo-cyan); } 50% { background: var(--logo-blue); } 75% { background: var(--logo-magenta); } }
+.hero-cta { gap: 12px; }
+
+.hero-stats-wrap::before { display: none; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.kpi {
+  background: rgba(21,28,44,.62) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  opacity: 0; transform: translateY(16px); animation: heroIn .8s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.kpi:nth-child(1) { animation-delay: .75s; } .kpi:nth-child(2) { animation-delay: .85s; }
+.kpi:nth-child(3) { animation-delay: .95s; } .kpi:nth-child(4) { animation-delay: 1.05s; }
+.kpi-bar { display: block; width: 28px; height: 3px; border-radius: 9px; background: var(--c); box-shadow: 0 0 14px var(--c); }
+.kpi .stat-num { font-size: clamp(28px, 3vw, 40px); color: #fff; font-variant-numeric: tabular-nums; }
+.kpi dd { margin: 0; }
+@media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- bento ---------- */
+.bento { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: "a a b c" "a a d d"; }
+.bento > a { display: block; min-width: 0; }
+.bento-a { grid-area: a; } .bento-b { grid-area: b; } .bento-c { grid-area: c; } .bento-d { grid-area: d; }
+.bento-title { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+.bento-a .bento-title { font-size: clamp(24px, 2.4vw, 32px); }
+.bento-num { margin: 0; font-size: clamp(36px, 3.6vw, 52px); font-weight: 800; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+@media (max-width: 1000px) { .bento { grid-template-columns: 1fr 1fr; grid-template-areas: "a a" "b c" "d d"; } }
+@media (max-width: 600px) { .bento { grid-template-columns: 1fr; grid-template-areas: "a" "b" "c" "d"; } }
+
+/* жижиг хэвтээ багана (ТӨК-1-ийн бодит тоо) */
+.minibars { list-style: none; margin: auto 0 0; padding: 0; display: grid; gap: 14px; }
+.minibars li { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; }
+.mb-label { font-size: 13px; color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mb-val { font-size: 13px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; }
+.mb-track { grid-column: 1 / -1; height: 8px; border-radius: 99px; background: rgba(255,255,255,.05); overflow: hidden; }
+.mb-fill { display: block; height: 100%; width: var(--w); border-radius: inherit; background: var(--c); box-shadow: 0 0 12px color-mix(in srgb, var(--c) 60%, transparent);
+  transform: scaleX(0); transform-origin: left; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.is-in .mb-fill { transform: scaleX(1); }
+.minibars li:nth-child(2) .mb-fill { transition-delay: .1s; } .minibars li:nth-child(3) .mb-fill { transition-delay: .2s; } .minibars li:nth-child(4) .mb-fill { transition-delay: .3s; }
+
+/* цэгэн хуанли — сар бүрийн уулзалт */
+.dotcal { display: grid; gap: 10px; }
+.dotcal-row { display: flex; align-items: center; gap: 14px; }
+.dotcal-y { font-size: 12px; color: var(--muted); width: 32px; font-variant-numeric: tabular-nums; }
+.dotcal-dots { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; flex: 1; max-width: 300px; }
+.dotcal-dots i { aspect-ratio: 1; border-radius: 99px; background: rgba(255,255,255,.07); }
+.dotcal-dots i.on { background: var(--c); box-shadow: 0 0 10px color-mix(in srgb, var(--c) 55%, transparent); transform: scale(0); transition: transform .5s cubic-bezier(.3,1.6,.5,1) calc(var(--i) * 45ms); }
+.is-in .dotcal-dots i.on { transform: scale(1); }
+
+/* ---------- төслийн карт ---------- */
+.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; }
+@media (max-width: 1000px) { .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .project-grid { grid-template-columns: 1fr; } }
+.section { padding-block: clamp(56px, 7vw, 100px); }
+.section + .section { padding-top: 0; }
+.pcard-cover { border-radius: 14px; overflow: hidden; }
+.pcard-cover .project-media { margin: 0; border: 0; border-radius: 14px; aspect-ratio: 16 / 10; }
+.pcard-cover .project-media::after { display: none; }
+.pcard-title { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.25; letter-spacing: -.015em; }
+.pcard-desc { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.55;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.project-link:hover .project-media > * { transform: scale(1.04); }
+
+/* ---------- илтгэлийн жагсаалт ---------- */
+.talk-list { list-style: none; margin: 0; padding: 0; }
+.talk { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 14px; transition: background .2s; }
+.talk + .talk { box-shadow: 0 -1px 0 var(--card-line); }
+.talk:hover { background: rgba(255,255,255,.03); }
+.avatar-sm { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 99px; background: rgba(255,255,255,.06); border: 1px solid var(--card-line-hi); font-size: 13px; font-weight: 700; color: #fff; }
+.talk-body { display: grid; gap: 2px; min-width: 0; }
+.talk-title { font-weight: 600; font-size: 16px; line-height: 1.35; }
+.talk-who { font-size: 13.5px; color: var(--muted); }
+@media (max-width: 600px) { .talk { grid-template-columns: auto 1fr; } .talk-year { display: none; } }
+
+/* ---------- тухай ---------- */
+.about-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.about-quote { margin: 0; font-size: clamp(19px, 1.7vw, 24px); font-weight: 600; line-height: 1.4; letter-spacing: -.015em; color: #fff; }
+@media (max-width: 760px) { .about-cards { grid-template-columns: 1fr; } }
+
+/* ---------- CTA ---------- */
+.cta-wrap { padding-block: clamp(32px, 5vw, 80px) clamp(64px, 8vw, 120px); }
+.cta-card { min-height: 340px; justify-content: center; }
+.cta-net { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; z-index: -1;
+  -webkit-mask: linear-gradient(90deg, transparent 20%, #000 75%); mask: linear-gradient(90deg, transparent 20%, #000 75%); }
+
+[data-reveal].reveal { transition-property: opacity, transform; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-pill, .kpi { animation: none; opacity: 1; transform: none; }
+  .pulse, .pulse::after { animation: none; }
+  .mb-fill, .dotcal-dots i.on { transform: none; transition: none; }
+  a:hover > .ui-card { transform: none; }
+}
+
+/* ---------- дэд хуудсууд ---------- */
+.page-head .shead { margin-bottom: 0; }
+.page-head .lead-sm { margin-top: 8px; }
+.kpi-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+.kpi-row .stat-num { font-size: clamp(36px, 4vw, 56px); color: #fff; }
+@media (max-width: 700px) { .kpi-row { grid-template-columns: 1fr; } }
+
+/* шүүлтүүр, он сонгох — shadcn Tabs маягийн */
+.chips, .segmented { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.04); border: 1px solid var(--card-line); }
+.chip, .segmented button { min-height: 36px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: 14px; font-weight: 600; transition: background .2s, color .2s; }
+.chip:hover, .segmented button:hover { color: #fff; }
+.chip.is-active, .segmented button[aria-selected="true"] { background: #fff; color: var(--bg); box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.chips + .project-grid { margin-top: 24px; }
+
+/* уулзалтын жагсаалт (app.js үүсгэнэ) */
+.meetup-list { margin: 0; gap: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+.meetup-list li { grid-template-columns: 40px 1fr; align-items: center; gap: 16px; padding: 14px 16px; border-top: 0; border-radius: 14px; transition: background .2s; }
+.meetup-list li:hover { background: rgba(255,255,255,.03); }
+.meetup-list .n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 99px; background: rgba(255,255,255,.05); border: 1px solid var(--card-line); color: var(--muted); font-size: 13px; }
+.meetup-list .t { font-size: 16px; }
+.meetup-list .w { font-size: 13.5px; margin-top: 2px; }
+
+/* дүрстэй жижиг картууд */
+.icon-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.icon-card-t { font-size: 17px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; }
+@media (max-width: 1000px) { .icon-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .icon-cards { grid-template-columns: 1fr; } }
+
+/* үүсгэн байгуулагчид */
+.about-founders { padding-bottom: clamp(64px, 8vw, 120px); }
+.founders { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.founder-card .founder { display: block; padding: 0; border: 0; border-radius: 0; background: none; }
+.founder-card .founder p { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.6; }
+.founder-card .founder .more-text { margin-top: 10px; }
+.founder-name { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.015em; }
+.avatar-lg { display: grid; place-items: center; width: 56px; height: 56px; flex: none; border-radius: 99px; font-weight: 800; font-size: 17px; color: #fff;
+  background: rgba(255,255,255,.05); border: 1px solid var(--card-line-hi); box-shadow: 0 0 0 4px rgba(255,255,255,.02); }
+.founder .more { margin-top: 14px; padding: 0 14px; height: 32px; border-radius: 999px; border: 1px solid var(--card-line-hi); background: transparent; font-size: 13px; font-weight: 600; color: #fff; }
+.founder .more:hover { background: rgba(255,255,255,.06); }
+@media (max-width: 800px) { .founders { grid-template-columns: 1fr; } }
+
+/* холбогдох */
+.contact-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 16px; align-items: start; padding-bottom: clamp(64px, 8vw, 120px); }
+.contact-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.contact-form { padding: 0; border: 0; background: none; border-radius: 0; gap: 18px; }
+.field { font-size: 14px; color: var(--tag); gap: 8px; }
+.field input, .field textarea, .field select {
+  width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 12px; font: inherit; font-weight: 400; font-size: 15px; color: #fff;
+  background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.12); transition: border-color .2s, box-shadow .2s;
+}
+.field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: rgba(255,255,255,.4); box-shadow: 0 0 0 3px rgba(255,255,255,.08); }
+.field select option { background: var(--bg); }
+@media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+
+/* төслийн дэлгэрэнгүй */
+.back-link { align-items: center; height: 34px; padding: 0 14px 0 10px; border-radius: 999px; border: 1px solid var(--card-line-hi); color: var(--tag); transition: background .2s, color .2s; }
+.back-link:hover { background: rgba(255,255,255,.05); color: #fff; }
+.project-hero .project-media { border: 0; border-radius: 14px; }
+.next-project a { padding: 0; border: 0; }
+.next-card { padding-block: 28px; }
+.next-title { font-size: clamp(22px, 2.4vw, 32px); font-weight: 800; letter-spacing: -.025em; line-height: 1.15; }

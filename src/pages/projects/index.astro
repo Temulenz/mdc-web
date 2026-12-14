@@ -1,14 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import SectionHead from '../../components/SectionHead.astro';
 import { getCollection } from 'astro:content';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base title="Төслүүд">
   <section class="page-head container">
-    <p class="label"><span>01</span>Төслүүд</p>
-    <h1 class="page-title">Өгөгдлөөр <span class="dim">хийсэн ажил</span></h1>
-    <p class="lead-sm">Нээлттэй засаглал, хотын судалгаа, боловсролын чиглэлээр өгөгдөлд тулгуурлан хэрэгжүүлсэн төслүүд.</p>
+    <SectionHead label="Төслүүд" as="h1" dot="var(--logo-mint)">Өгөгдлөөр <span class="dim">хийсэн ажил</span>
+      <p class="lead-sm" slot="lead">Нээлттэй засаглал, хотын судалгаа, боловсролын чиглэлээр өгөгдөлд тулгуурлан хэрэгжүүлсэн төслүүд.</p>
+    </SectionHead>
   </section>
   <section class="container section-tight">
     <h2 class="sr-only">Бүх төсөл</h2>

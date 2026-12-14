@@ -1,0 +1,15 @@
+---
+// Хэсгийн гарчиг: жижиг шошго (Badge) + гарчиг + баруун талд холбоос
+import { Badge } from '@/components/ui/badge';
+import { ArrowRight } from 'lucide-react';
+interface Props { label: string; href?: string; linkText?: string; dot?: string; as?: 'h1' | 'h2'; }
+const { label, href, linkText, dot = 'var(--logo-cyan)', as: H = 'h2' } = Astro.props;
+---
+<div class="shead">
+  <div class="shead-main">
+    <Badge variant="outline" className="shead-badge"><span class="dot" style={`--dot:${dot}`}></span>{label}</Badge>
+    <H class={H === 'h1' ? 'page-title' : 'display'}><slot /></H>
+    <slot name="lead" />
+  </div>
+  {href && <a href={href} class="shead-link">{linkText}<ArrowRight className="size-4" /></a>}
+</div>

@@ -16,7 +16,8 @@ import '@fontsource/jetbrains-mono/cyrillic-500.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
 import fontBody from '@fontsource/inter-tight/files/inter-tight-cyrillic-400-normal.woff2?url';
 import fontHead from '@fontsource/inter-tight/files/inter-tight-cyrillic-800-normal.woff2?url';
-import '../styles/global.css';
+import '../styles/tailwind.css'; // Tailwind + global.css (legacy давхарга)
+import '../styles/ui.css';       // shadcn карт, шинэ загвар (v8)
 // Бүх хуудсанд нийтлэг: толгой, цэс, хөл
 interface Props { title?: string; description?: string; image?: string; noindex?: boolean; }
 const { title, image = '/og-image.png', noindex = false, description = 'Хөгжлийн төлөө өгөгдөл ТББ ба Монголын Дата Клуб: өгөгдөлд түшиглэн нийгэмд эерэг өөрчлөлт бий болгоно.' } = Astro.props;

@@ -1,49 +1,68 @@
 ---
 import Base from '../layouts/Base.astro';
 import Chart from '../components/Chart.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { Card } from '@/components/ui/card';
+import { buttonVariants } from '@/components/ui/button';
+import { MessagesSquare, GraduationCap, Trophy, Sprout, ArrowRight } from 'lucide-react';
+const activities = [
+  { icon: MessagesSquare, t: 'Өгөгдөлд төвлөрсөн уулзалт' },
+  { icon: GraduationCap, t: 'Чадавх бэхжүүлэх сургалт' },
+  { icon: Trophy, t: 'Дата үзэсгэлэн, уралдаан' },
+  { icon: Sprout, t: 'Жижиг төсөл, нийгмийн аян' },
+];
+const stats = [
+  { n: 12, s: '', t: '12', d: 'уулзалт · 2023', c: 'var(--logo-cyan)' },
+  { n: 165, s: '+', t: '165+', d: 'оролцогч · 2023', c: 'var(--logo-yellow)' },
+  { n: 6, s: '', t: '6', d: 'уулзалт · 2024 (1–7 сар)', c: 'var(--logo-magenta)' },
+];
 ---
 <Base title="Сар бүрийн уулзалт">
   <section class="page-head container">
-    <p class="label"><span>02</span>Сар бүрийн уулзалт</p>
-    <h1 class="page-title">Монголын <span class="dim">Дата Клуб</span></h1>
-    <p class="lead-sm">Монголын Дата Клуб нь “Хөгжлийн төлөө өгөгдөл” ТББ-ын дэргэд 2022 онд байгуулагдсан хамт олны нэгдэл. Эрхэм зорилго — Монголд өгөгдлийн соёлыг түгээн дэлгэрүүлж, өгөгдөл ашиглах чадварыг хөгжүүлэх.</p>
+    <SectionHead label="Сар бүрийн уулзалт" as="h1" dot="var(--logo-magenta)">Монголын <span class="dim">Дата Клуб</span>
+      <p class="lead-sm" slot="lead">Монголын Дата Клуб нь “Хөгжлийн төлөө өгөгдөл” ТББ-ын дэргэд 2022 онд байгуулагдсан хамт олны нэгдэл. Эрхэм зорилго — Монголд өгөгдлийн соёлыг түгээн дэлгэрүүлж, өгөгдөл ашиглах чадварыг хөгжүүлэх.</p>
+    </SectionHead>
   </section>
 
   <section class="container section-tight">
-    <div class="stats">
-      <div class="stat"><span class="stat-num" data-count="12">12</span><span class="stat-label">уулзалт · 2023</span></div>
-      <div class="stat"><span class="stat-num" data-count="165" data-suffix="+">165+</span><span class="stat-label">оролцогч · 2023</span></div>
-      <div class="stat"><span class="stat-num" data-count="6">6</span><span class="stat-label">уулзалт · 2024 (1–7 сар)</span></div>
+    <div class="kpi-row">
+      {stats.map((s) => (
+        <Card className="gap-3 p-6" data-reveal>
+          <span class="kpi-bar" style={`--c:${s.c}`} aria-hidden="true"></span>
+          <span class="stat-num" data-count={s.n} data-suffix={s.s || undefined}>{s.t}</span>
+          <span class="text-sm text-muted-foreground">{s.d}</span>
+        </Card>
+      ))}
     </div>
     <Chart id="meetups-by-year" />
   </section>
 
   <section class="container section-tight">
-    <div class="section-head">
-      <h2 class="h2">Уулзалтын <span class="dim">сэдвүүд</span></h2>
+    <div class="shead">
+      <h2 class="h2 m-0">Уулзалтын <span class="dim">сэдвүүд</span></h2>
       <div class="segmented" role="tablist" aria-label="Он сонгох" id="yearTabs">
         <button type="button" role="tab" aria-selected="true" data-year="2023">2023</button>
         <button type="button" role="tab" aria-selected="false" data-year="2024">2024</button>
       </div>
     </div>
-    <ol class="meetup-list" id="meetupList" aria-live="polite"></ol>
+    <Card className="gap-0 p-2"><ol class="meetup-list" id="meetupList" aria-live="polite"></ol></Card>
   </section>
 
   <section class="container section-tight">
     <h2 class="h2">Клубын <span class="dim">үйл ажиллагаа</span></h2>
-    <ul class="values">
-      <li><span>01</span>Өгөгдөлд төвлөрсөн уулзалт</li>
-      <li><span>02</span>Чадавх бэхжүүлэх сургалт</li>
-      <li><span>03</span>Дата үзэсгэлэн, уралдаан</li>
-      <li><span>04</span>Жижиг төсөл, нийгмийн аян</li>
+    <ul class="icon-cards">
+      {activities.map((a) => (
+        <li data-reveal><Card className="h-full gap-6 p-6"><span class="icon-tile"><a.icon /></span><span class="icon-card-t">{a.t}</span></Card></li>
+      ))}
     </ul>
   </section>
 
-  <section class="container cta-band-wrap">
-    <div class="cta-band">
-      <h2 class="display">Илтгэгчээр <span class="dim">оролцох уу?</span></h2>
-      <p class="lead-sm">Өгөгдөлтэй ажилласан туршлагаа хуваалцахыг хүсвэл бидэнтэй холбогдоорой.</p>
-      <a href="/contact/" class="btn btn-primary">Холбогдох</a>
-    </div>
+  <section class="container cta-wrap">
+    <Card className="cta-card items-start gap-5 p-8 md:p-14" data-reveal>
+      <canvas class="network cta-net" data-seed="17" aria-hidden="true"></canvas>
+      <h2 class="display relative">Илтгэгчээр <span class="dim">оролцох уу?</span></h2>
+      <p class="relative max-w-[46ch] text-muted-foreground leading-relaxed">Өгөгдөлтэй ажилласан туршлагаа хуваалцахыг хүсвэл бидэнтэй холбогдоорой.</p>
+      <a href="/contact/" class={buttonVariants({ size: 'lg' }) + ' relative'}>Холбогдох<ArrowRight /></a>
+    </Card>
   </section>
 </Base>

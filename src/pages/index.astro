@@ -1,13 +1,31 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { Card } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { buttonVariants } from '@/components/ui/button';
+import { Landmark, Newspaper, GraduationCap, Users, ArrowUpRight, ArrowRight } from 'lucide-react';
 import { getCollection } from 'astro:content';
+import tok1 from '../data/datasets/tok1-databases.json';
+import meetupsByYear from '../data/datasets/meetups-by-year.json';
+
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const latest = [
   ['Э.Пүрэвдорж', 'Худалдааны салбар дахь их өгөгдөл ба хүнсний аюулгүй байдал', '2024'],
   ['Д.Цэрэнжав', 'Төрийн цахим платформууд дахь өгөгдлийн чанар, хүртээмж', '2024'],
   ['Simone Bocca', 'Data quality and interoperability: knowledge graph construction', '2024'],
   ['Д.Бадамдаш', '“Монгол Улсын сонгууль 1992–2021” эмхэтгэлийн танилцуулга', '2024'],
+];
+const initials = (n: string) => n.split(/[.\s]+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2);
+const maxDb = Math.max(...tok1.rows.map((r) => r.value));
+const fmt = (n: number) => n.toLocaleString('en-US');
+const dotColors = ['var(--logo-yellow)', 'var(--logo-mint)', 'var(--logo-cyan)', 'var(--logo-blue)', 'var(--logo-magenta)'];
+const stats = [
+  { n: 300000, s: '+', t: '300,000+', d: 'мөр төрийн өгөгдлийг холбосон', c: 'var(--logo-yellow)' },
+  { n: 3000, s: '', t: '3,000', d: 'охинд STEM мэргэжлийг танилцуулсан', c: 'var(--logo-mint)' },
+  { n: 20, s: '+', t: '20+', d: 'сэтгүүлчийг дата сэтгүүл зүйд сургасан', c: 'var(--logo-blue)' },
+  { n: 18, s: '', t: '18', d: 'сар бүрийн дата уулзалт', c: 'var(--logo-magenta)' },
 ];
 ---
 <Base>
@@ -16,20 +34,23 @@ const latest = [
     <canvas id="heroFx" class="hero-ribbon" aria-hidden="true"></canvas>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="container hero-inner">
-      <p class="eyebrow">Хөгжлийн төлөө өгөгдөл ТББ · 2021 оноос</p>
+      <p class="hero-pill"><span class="pulse" aria-hidden="true"></span>Хөгжлийн төлөө өгөгдөл ТББ · 2021 оноос</p>
       <h1 class="hero-title"><span class="line"><span>Өгөгдөл</span></span><span class="line"><span class="dim">биднийг</span></span><span class="line"><span>холбодог.</span></span></h1>
       <p class="hero-lead">Төрийн нээлттэй өгөгдлийг холбож, шинжилж, олон нийтэд ойлгомжтой хүргэдэг дата шинжээч, сэтгүүлч, судлаачдын хамт олон.</p>
       <div class="hero-cta">
-        <a href="/projects/" class="btn btn-primary">Төслүүдийг үзэх</a>
-        <a href="/meetups/" class="link-underline">Сар бүрийн уулзалт</a>
+        <a href="/projects/" class={buttonVariants({ size: 'lg' })}>Төслүүдийг үзэх<ArrowRight /></a>
+        <a href="/meetups/" class={buttonVariants({ size: 'lg', variant: 'outline' }) + ' backdrop-blur'}>Сар бүрийн уулзалт</a>
       </div>
     </div>
     <div class="container hero-stats-wrap">
-      <dl class="hero-stats">
-        <div><dt class="stat-num" data-count="300000" data-suffix="+">300,000+</dt><dd>мөр төрийн өгөгдлийг холбосон</dd></div>
-        <div><dt class="stat-num" data-count="3000">3,000</dt><dd>охинд STEM мэргэжлийг танилцуулсан</dd></div>
-        <div><dt class="stat-num" data-count="20" data-suffix="+">20+</dt><dd>сэтгүүлчийг дата сэтгүүл зүйд сургасан</dd></div>
-        <div><dt class="stat-num" data-count="18">18</dt><dd>сар бүрийн дата уулзалт</dd></div>
+      <dl class="kpi-grid">
+        {stats.map((s) => (
+          <Card className="kpi gap-3 px-5 py-5">
+            <span class="kpi-bar" style={`--c:${s.c}`} aria-hidden="true"></span>
+            <dt class="stat-num" data-count={s.n} data-suffix={s.s || undefined}>{s.t}</dt>
+            <dd class="text-sm leading-snug text-muted-foreground">{s.d}</dd>
+          </Card>
+        ))}
       </dl>
     </div>
   </section>
@@ -45,55 +66,126 @@ const latest = [
     </div>
   </section>
 
+  <!-- ЧИГЛЭЛ: bento -->
+  <section class="section container">
+    <SectionHead label="Бидний чиглэл" dot="var(--logo-yellow)">Өгөгдлийг <span class="dim">ажил болгодог</span></SectionHead>
+    <div class="bento">
+      <a href="/projects/tok-1/" class="bento-a group" data-reveal>
+        <Card className="h-full gap-6 p-6 md:p-7">
+          <div class="flex items-start justify-between gap-4">
+            <span class="icon-tile"><Landmark /></span>
+            <span class="pcard-arrow" aria-hidden="true"><ArrowUpRight className="size-4" /></span>
+          </div>
+          <div class="space-y-2">
+            <h3 class="bento-title">Нээлттэй засаглал</h3>
+            <p class="text-muted-foreground max-w-[52ch] leading-relaxed">Төрийн 4 мэдээллийн санг анх удаа холбож, уул уурхайн 3 компанийн 5.8 их наяд ₮-ийн худалдан авалтыг шинжилсэн.</p>
+          </div>
+          <ul class="minibars" aria-label={tok1.title}>
+            {tok1.rows.map((r, i) => (
+              <li>
+                <span class="mb-label">{r.label}</span>
+                <span class="mb-track"><span class="mb-fill" style={`--w:${Math.max(r.value / maxDb * 100, 2)}%;--c:${dotColors[i]}`}></span></span>
+                <span class="mb-val">{r.display ?? fmt(r.value)}</span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      </a>
+      <a href="/projects/tok-2/" class="bento-b group" data-reveal>
+        <Card className="h-full gap-5 p-6">
+          <div class="flex items-start justify-between gap-4">
+            <span class="icon-tile"><Newspaper /></span>
+            <span class="pcard-arrow" aria-hidden="true"><ArrowUpRight className="size-4" /></span>
+          </div>
+          <div class="mt-auto space-y-2">
+            <p class="bento-num">20+</p>
+            <h3 class="bento-title">Дата сэтгүүл зүй</h3>
+            <p class="text-sm text-muted-foreground leading-relaxed">Сэтгүүлчдийг 5 сарын хөтөлбөрөөр сургаж, 4 нийтлэл бэлтгэсэн.</p>
+          </div>
+        </Card>
+      </a>
+      <a href="/projects/nub-stem/" class="bento-c group" data-reveal>
+        <Card className="h-full gap-5 p-6">
+          <div class="flex items-start justify-between gap-4">
+            <span class="icon-tile"><GraduationCap /></span>
+            <span class="pcard-arrow" aria-hidden="true"><ArrowUpRight className="size-4" /></span>
+          </div>
+          <div class="mt-auto space-y-2">
+            <p class="bento-num">3,000</p>
+            <h3 class="bento-title">STEM боловсрол</h3>
+            <p class="text-sm text-muted-foreground leading-relaxed">Охидод уул уурхайн STEM мэргэжлийг ном, сургалтаар танилцуулсан.</p>
+          </div>
+        </Card>
+      </a>
+      <a href="/meetups/" class="bento-d group" data-reveal>
+        <Card className="h-full gap-5 p-6">
+          <div class="flex items-start justify-between gap-4">
+            <span class="icon-tile"><Users /></span>
+            <span class="pcard-arrow" aria-hidden="true"><ArrowUpRight className="size-4" /></span>
+          </div>
+          <div class="dotcal" aria-label="Уулзалтын тоо: 2023 онд 12, 2024 онд 6 (1–7 сар)">
+            {meetupsByYear.rows.map((r, yi) => (
+              <div class="dotcal-row">
+                <span class="dotcal-y">{r.label.slice(0, 4)}</span>
+                <span class="dotcal-dots">{Array.from({ length: 12 }, (_, m) => <i class={m < r.value ? 'on' : ''} style={`--c:${yi ? 'var(--logo-magenta)' : 'var(--logo-cyan)'};--i:${m}`}></i>)}</span>
+              </div>
+            ))}
+          </div>
+          <div class="space-y-2">
+            <h3 class="bento-title">Монголын Дата Клуб</h3>
+            <p class="text-sm text-muted-foreground leading-relaxed">Сар бүр дата сонирхогчид, экспертүүд нэг дор цуглаж туршлагаа хуваалцдаг.</p>
+          </div>
+        </Card>
+      </a>
+    </div>
+  </section>
+
   <!-- ТӨСЛҮҮД -->
   <section class="section container">
-    <div class="section-head">
-      <div>
-        <p class="label"><span>01</span>Төслүүд</p>
-        <h2 class="display">Өгөгдлөөр <span class="dim">хийсэн ажил</span></h2>
-      </div>
-      <a href="/projects/" class="link-arrow">Бүх төсөл <span aria-hidden="true">→</span></a>
-    </div>
+    <SectionHead label="Төслүүд" href="/projects/" linkText="Бүх төсөл" dot="var(--logo-mint)">Өгөгдлөөр <span class="dim">хийсэн ажил</span></SectionHead>
     <div class="project-grid">
       {projects.slice(0, 3).map((p) => <ProjectCard p={p} />)}
     </div>
   </section>
 
   <!-- УУЛЗАЛТ -->
-  <section class="section-band">
-    <div class="container section split">
-      <div>
-        <p class="label"><span>02</span>Сар бүрийн уулзалт</p>
-        <h2 class="display">Монголын <span class="dim">Дата Клуб</span></h2>
-        <p class="lead-sm">2023 оноос хойш сар бүр дата сонирхогчид, экспертүүд нэг дор цуглаж туршлагаа хуваалцдаг.</p>
-        <a href="/meetups/" class="link-arrow">Бүх уулзалт <span aria-hidden="true">→</span></a>
-      </div>
-      <ol class="row-list">
+  <section class="section container">
+    <SectionHead label="Сар бүрийн уулзалт" href="/meetups/" linkText="Бүх уулзалт" dot="var(--logo-magenta)">Сүүлийн <span class="dim">илтгэлүүд</span></SectionHead>
+    <Card className="talks gap-0 p-2" data-reveal>
+      <ol class="talk-list">
         {latest.map(([who, title, year]) => (
-          <li><span class="row-year">{year}</span><span class="row-title">{title}</span><span class="row-who">{who}</span></li>
+          <li class="talk">
+            <span class="avatar-sm" aria-hidden="true">{initials(who)}</span>
+            <span class="talk-body"><span class="talk-title">{title}</span><span class="talk-who">{who}</span></span>
+            <Badge variant="outline" className="talk-year">{year}</Badge>
+          </li>
         ))}
       </ol>
-    </div>
+    </Card>
   </section>
 
   <!-- ТУХАЙ -->
-  <section class="section container split">
-    <div>
-      <p class="label"><span>03</span>Бидний тухай</p>
-      <h2 class="display">Өгөгдөлд түшиглэн <span class="dim">эерэг өөрчлөлт</span></h2>
-    </div>
-    <div>
-      <p class="lead-sm">“Хөгжлийн төлөө өгөгдөл” НҮТББ нь 2021 онд мэдээлэл технологи, өгөгдлийн шинжлэх ухаан, сэтгүүл зүй, засаглал судлалын ур чадварыг нэгтгэж, клубын зарчмаар байгуулагдсан.</p>
-      <a href="/about/" class="link-arrow">Дэлгэрэнгүй <span aria-hidden="true">→</span></a>
+  <section class="section container">
+    <SectionHead label="Бидний тухай" href="/about/" linkText="Дэлгэрэнгүй" dot="var(--logo-blue)">Өгөгдөлд түшиглэн <span class="dim">эерэг өөрчлөлт</span></SectionHead>
+    <div class="about-cards">
+      <Card className="gap-3 p-6 md:p-8" data-reveal>
+        <p class="text-sm font-semibold text-white">Алсын хараа</p>
+        <p class="about-quote">Нийгэмд эерэг өөрчлөлт авчрах өгөгдлийн баялгийг бүтээж, шинэ мэдлэг түгээдэг дата экселлэнс төв байна.</p>
+      </Card>
+      <Card className="gap-3 p-6 md:p-8" data-reveal>
+        <p class="text-sm font-semibold text-white">Эрхэм зорилго</p>
+        <p class="about-quote">Монгол Улсын эдийн засгийн голлох салбаруудад сайн засаглалыг бэхжүүлэхийн төлөө өгөгдлийн экосистемийг бүрдүүлнэ.</p>
+      </Card>
     </div>
   </section>
 
   <!-- ХОЛБОГДОХ -->
-  <section class="container cta-band-wrap">
-    <div class="cta-band">
-      <h2 class="display">Хамтдаа <span class="dim">бүтээе</span></h2>
-      <p class="lead-sm">Гишүүн болох, төсөл хамтран хэрэгжүүлэх, илтгэгчээр оролцох — бидэнтэй холбогдоорой.</p>
-      <a href="/contact/" class="btn btn-primary">Холбогдох</a>
-    </div>
+  <section class="container cta-wrap">
+    <Card className="cta-card items-start gap-5 p-8 md:p-14" data-reveal>
+      <canvas class="network cta-net" data-seed="41" aria-hidden="true"></canvas>
+      <h2 class="display relative">Хамтдаа <span class="dim">бүтээе</span></h2>
+      <p class="relative max-w-[46ch] text-muted-foreground leading-relaxed">Гишүүн болох, төсөл хамтран хэрэгжүүлэх, илтгэгчээр оролцох — бидэнтэй холбогдоорой.</p>
+      <a href="/contact/" class={buttonVariants({ size: 'lg' }) + ' relative'}>Холбогдох<ArrowRight /></a>
+    </Card>
   </section>
 </Base>

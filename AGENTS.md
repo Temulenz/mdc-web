@@ -12,7 +12,9 @@
 - `src/layouts/Base.astro` — толгой, цэс, хөл
 - `src/pages/` — index, projects/, projects/[slug], meetups, about, contact
 - `src/content/projects/*.md` — төсөл бүр нэг Markdown файл (талбарууд: `src/content.config.ts`)
-- `src/styles/global.css` (загвар, Astro автоматаар шахна), `public/app.js` (хөдөлгөөн)
+- Загвар: `src/styles/tailwind.css` (Tailwind v4 + shadcn токен, `global.css`-ийг `legacy` давхаргад оруулна) → `src/styles/global.css` (хуучин үндсэн загвар) → `src/styles/ui.css` (v8: карт, bento, дэд хуудсууд — хамгийн хүчтэй). `public/app.js` (хөдөлгөөн)
+- **shadcn/ui**: `src/components/ui/` (card, badge, button — React, build үед HTML болно, хөтөч рүү JS очихгүй; `client:` directive бүү нэм). `@/` = `src/`. Шинэ компонент: `npx shadcn@latest add <нэр>` (`components.json`). Tailwind-ийн preflight оруулаагүй.
+- `src/components/SectionHead.astro` — хэсгийн гарчиг (Badge + гарчиг + холбоос). Хуудасны толгойд `as="h1"`.
 - `content/` — Drive-аас татсан эх бичвэр (лавлагаа), `backup/` — хуучин хувилбарууд
 
 ## Өгөгдлийн сан (back-end)

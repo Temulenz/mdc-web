@@ -342,7 +342,7 @@ function initCounters() {
 function initFounderToggles() {
   document.querySelectorAll('.founder .more').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const text = btn.nextElementSibling;
+      const text = btn.parentElement.querySelector('.more-text');
       const open = text.hidden;
       text.hidden = !open;
       btn.setAttribute('aria-expanded', String(open));
@@ -411,6 +411,7 @@ function initReveal() {
   const groups = [
     '.section-head', '.project', '.stats .stat', '.row-list li', '.split > *', '.cta-band',
     '.vm-card', '.values li', '.founder', '.contact-grid > *', '.h2', '.meetup-list', '.prose > *', '.next-project', '.chart', '.figure',
+    '[data-reveal]',
   ];
   const els = [];
   groups.forEach((sel) => document.querySelectorAll(sel).forEach((el, i) => {
@@ -438,6 +439,18 @@ function initHeaderHide() {
   }, { passive: true });
 }
 
+/* ---------- 13. Карт: хулганы араас гэрэлтэх ---------- */
+function initSpotlight() {
+  if (window.matchMedia('(hover: none)').matches) return;
+  document.addEventListener('pointermove', (e) => {
+    const card = e.target.closest && e.target.closest('.ui-card');
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }, { passive: true });
+}
+
 /* ---------- Эхлүүлэх ---------- */
 initThemePicker();
 initMobileMenu();
@@ -452,3 +465,4 @@ initActiveNav();
 initTicker();
 initReveal();
 initHeaderHide();
+initSpotlight();
