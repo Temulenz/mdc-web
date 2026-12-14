@@ -258,61 +258,36 @@ function initNetworks() {
   window.addEventListener('resize', redraw);
 }
 
-/* ---------- 6. Уулзалтын жагсаалт ба он солих ---------- */
-const MEETUPS = {
-  2023: [
-    ['Г.Амарсанаа', 'Нээлттэй өгөгдлийн сайн туршлага: МУИС-ийн жишээ'],
-    ['Б.Дэлгэрмаа', 'Нийгмийн асуудлыг шийдвэрлэх өгөгдөлд түшиглэсэн төслийг санаачлах, удирдах жор'],
-    ['Ю.Буд', 'Өгөгдлөөр түүх өгүүлэхэд data infrastructure яагаад чухал вэ?'],
-    ['Сэтгүүлчдийн уулзалт', 'ТӨК-ийн өгөгдөлд нэвтрэхүй'],
-    ['Исаак Ким', 'Ухаалаг хот ба нээлттэй өгөгдөл'],
-    ['З.Туяа', 'Хот төлөвлөлтөд дататай оролцъё'],
-    ['Чөлөөт уулзалт', 'Нэтворкинг'],
-    ['З.Цэлмэг, З.Энхбаяр', 'Нийслэлийн төсвийн өгөгдлийг шинжлэх туршлагаа хуваалцах нь'],
-    ['Л.Бямбацэцэг', 'Орон зайн нээлттэй өгөгдлийг ашиглах нь'],
-    ['Stefaan Verhulst', 'Data collaboration for public good'],
-    ['С.Энхтүвшин', 'Өгөгдлийг шинжлэхэд анхаарах асуудлууд ба дата шинжээчийн үүрэг'],
-    ['Жилийн уулзалт', 'Өгөгдлийн баялгийг бүтээх нь'],
-  ],
-  2024: [
-    ['Samuel S Lee', 'Мянганы сорилтын корпорацын АНУ дахь төв оффисын дата аналитик'],
-    ['Д.Бадамдаш', '“Монгол Улсын сонгууль 1992–2021” эмхэтгэлийн танилцуулга'],
-    ['Simone Bocca', 'Data quality and interoperability: a methodology for knowledge graph construction'],
-    ['Д.Цэрэнжав', 'Төрийн цахим платформууд дахь өгөгдлийн чанар, хүртээмж'],
-    ['Гишүүдийн уулзалт', 'Чөлөөт уулзалт'],
-    ['Э.Пүрэвдорж', 'Худалдааны салбар дахь их өгөгдөл ба хүнсний аюулгүй байдал'],
-  ],
-};
-
-function renderMeetups(year) {
-  const list = document.getElementById('meetupList');
-  if (!list) return;
-  list.replaceChildren(...MEETUPS[year].map(([who, title], i) => {
-    const li = document.createElement('li');
-    li.style.animationDelay = `${i * 30}ms`;
-    const n = document.createElement('span');
-    n.className = 'n';
-    n.textContent = String(i + 1).padStart(2, '0');
-    const body = document.createElement('div');
-    const t = document.createElement('span');
-    t.className = 't';
-    t.textContent = title;
-    const w = document.createElement('span');
-    w.className = 'w';
-    w.textContent = who;
-    body.append(t, w);
-    li.append(n, body);
-    return li;
-  }));
-}
-
 function initMeetups() {
-  const tabs = document.querySelectorAll('#yearTabs [role="tab"]');
-  tabs.forEach((tab) => tab.addEventListener('click', () => {
-    tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
-    renderMeetups(tab.dataset.year);
-  }));
-  renderMeetups('2023');
+  const grid = document.getElementById('meetupGrid');
+  if (!grid) return;
+  const tabs = [...document.querySelectorAll('#yearTabs [role="tab"]')];
+  const items = [...grid.querySelectorAll('[data-meetup]')];
+  const previous = document.getElementById('meetupPrevious');
+  const next = document.getElementById('meetupNext');
+  const pageLabel = document.getElementById('meetupPage');
+  const status = document.getElementById('meetupStatus');
+  const perPage = 4;
+  let year = tabs.find((tab) => tab.getAttribute('aria-selected') === 'true')?.dataset.year ?? items[0]?.dataset.year;
+  let page = 0;
+
+  const render = () => {
+    const activeItems = items.filter((item) => item.dataset.year === year);
+    const pageCount = Math.ceil(activeItems.length / perPage);
+    page = Math.max(0, Math.min(page, pageCount - 1));
+    items.forEach((item) => { item.hidden = true; });
+    activeItems.slice(page * perPage, (page + 1) * perPage).forEach((item) => { item.hidden = false; });
+    tabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.year === year)));
+    if (pageLabel) pageLabel.textContent = `${page + 1} / ${pageCount}`;
+    if (status) status.textContent = `${year} оны ${page + 1}-р хуудас: ${activeItems.slice(page * perPage, (page + 1) * perPage).length} уулзалт`;
+    if (previous) previous.disabled = page === 0;
+    if (next) next.disabled = page === pageCount - 1;
+  };
+
+  tabs.forEach((tab) => tab.addEventListener('click', () => { year = tab.dataset.year; page = 0; render(); }));
+  previous?.addEventListener('click', () => { page -= 1; render(); });
+  next?.addEventListener('click', () => { page += 1; render(); });
+  render();
 }
 
 /* ---------- 7. Тоон үзүүлэлтийн анимаци ---------- */
@@ -410,7 +385,7 @@ function initTicker() {
 function initReveal() {
   const groups = [
     '.section-head', '.project', '.stats .stat', '.row-list li', '.split > *', '.cta-band',
-    '.vm-card', '.values li', '.founder', '.contact-grid > *', '.h2', '.meetup-list', '.prose > *', '.next-project', '.chart', '.figure',
+    '.vm-card', '.values li', '.founder', '.contact-grid > *', '.h2', '.meetup-grid', '.prose > *', '.next-project', '.chart', '.figure',
     '[data-reveal]',
   ];
   const els = [];

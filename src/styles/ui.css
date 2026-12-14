@@ -160,6 +160,7 @@ a:hover .pcard-arrow { background: #fff; color: var(--bg); border-color: #fff; t
   .hero-pill, .kpi { animation: none; opacity: 1; transform: none; }
   .pulse, .pulse::after { animation: none; }
   .mb-fill, .dotcal-dots i.on { transform: none; transition: none; }
+  .meetup-item { animation: none; }
   a:hover > .ui-card { transform: none; }
 }
 
@@ -177,13 +178,28 @@ a:hover .pcard-arrow { background: #fff; color: var(--bg); border-color: #fff; t
 .chip.is-active, .segmented button[aria-selected="true"] { background: #fff; color: var(--bg); box-shadow: 0 1px 2px rgba(0,0,0,.3); }
 .chips + .project-grid { margin-top: 24px; }
 
-/* уулзалтын жагсаалт (app.js үүсгэнэ) */
-.meetup-list { margin: 0; gap: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
-.meetup-list li { grid-template-columns: 40px 1fr; align-items: center; gap: 16px; padding: 14px 16px; border-top: 0; border-radius: 14px; transition: background .2s; }
-.meetup-list li:hover { background: rgba(255,255,255,.03); }
-.meetup-list .n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 99px; background: rgba(255,255,255,.05); border: 1px solid var(--card-line); color: var(--muted); font-size: 13px; }
-.meetup-list .t { font-size: 16px; }
-.meetup-list .w { font-size: 13.5px; margin-top: 2px; }
+/* уулзалтын карт — Drive / Data Meetup Excel-ийн мөр бүр */
+.meetup-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.meetup-item { min-width: 0; animation: meetupCardIn .32s both; }
+.meetup-card { gap: 22px; min-height: 100%; }
+.meetup-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+.meetup-number { color: var(--tag); }
+.meetup-topic { margin: 0; font-size: clamp(19px, 1.65vw, 24px); line-height: 1.28; letter-spacing: -.02em; color: var(--text); }
+.meetup-person { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+.meetup-person img { width: 48px; height: 48px; flex: none; border-radius: 99px; object-fit: cover; object-position: center; border: 1px solid var(--card-line-hi); }
+.meetup-person p { margin: 0; color: var(--text); font-size: 15px; font-weight: 700; line-height: 1.25; }
+.meetup-person span { display: block; margin-top: 3px; color: var(--muted); font-size: 13px; line-height: 1.35; }
+.meetup-footer { display: flex; align-items: center; min-height: 20px; padding-top: 16px; border-top: 1px solid var(--card-line); }
+.meetup-footer a, .meetup-footer span { display: inline-flex; align-items: center; gap: 6px; color: var(--tag); font-size: 13px; font-weight: 600; }
+.meetup-footer a:hover { color: var(--text); }
+.meetup-footer span { color: var(--muted); }
+.meetup-pager { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 28px; }
+.meetup-pager button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0 14px; border: 1px solid var(--card-line-hi); border-radius: 999px; background: transparent; color: var(--text); font-size: 13px; font-weight: 600; transition: background .2s, border-color .2s, opacity .2s; }
+.meetup-pager button:hover:not(:disabled) { background: var(--card-bg); border-color: var(--text); }
+.meetup-pager button:disabled { cursor: not-allowed; opacity: .35; }
+.meetup-pager p { min-width: 44px; margin: 0; color: var(--muted); font-family: var(--mono); font-size: 13px; text-align: center; font-variant-numeric: tabular-nums; }
+@keyframes meetupCardIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (max-width: 760px) { .meetup-grid { grid-template-columns: 1fr; } }
 
 /* дүрстэй жижиг картууд */
 .icon-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }

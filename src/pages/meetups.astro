@@ -1,10 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import Chart from '../components/Chart.astro';
 import SectionHead from '../components/SectionHead.astro';
 import { Card } from '@/components/ui/card';
-import { buttonVariants } from '@/components/ui/button';
-import { MessagesSquare, GraduationCap, Trophy, Sprout, ArrowRight } from 'lucide-react';
+import { MessagesSquare, GraduationCap, Trophy, Sprout, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
+import { meetups, meetupDemoAvatar } from '../data/meetups';
 const activities = [
   { icon: MessagesSquare, t: 'Өгөгдөлд төвлөрсөн уулзалт' },
   { icon: GraduationCap, t: 'Чадавх бэхжүүлэх сургалт' },
@@ -14,8 +13,9 @@ const activities = [
 const stats = [
   { n: 12, s: '', t: '12', d: 'уулзалт · 2023', c: 'var(--logo-cyan)' },
   { n: 165, s: '+', t: '165+', d: 'оролцогч · 2023', c: 'var(--logo-yellow)' },
-  { n: 6, s: '', t: '6', d: 'уулзалт · 2024 (1–7 сар)', c: 'var(--logo-magenta)' },
+  { n: 6, s: '', t: '6', d: 'уулзалт · 2024', c: 'var(--logo-magenta)' },
 ];
+const years = [...new Set(meetups.map((meetup) => meetup.year))];
 ---
 <Base title="Сар бүрийн уулзалт">
   <section class="page-head container">
@@ -34,18 +34,43 @@ const stats = [
         </Card>
       ))}
     </div>
-    <Chart id="meetups-by-year" />
   </section>
 
   <section class="container section-tight">
     <div class="shead">
       <h2 class="h2 m-0">Уулзалтын <span class="dim">сэдвүүд</span></h2>
       <div class="segmented" role="tablist" aria-label="Он сонгох" id="yearTabs">
-        <button type="button" role="tab" aria-selected="true" data-year="2023">2023</button>
-        <button type="button" role="tab" aria-selected="false" data-year="2024">2024</button>
+        {years.map((year, index) => <button type="button" role="tab" aria-selected={index === 0 ? 'true' : 'false'} aria-controls="meetupGrid" data-year={year}>{year}</button>)}
       </div>
     </div>
-    <Card className="gap-0 p-2"><ol class="meetup-list" id="meetupList" aria-live="polite"></ol></Card>
+    <ol class="meetup-grid" id="meetupGrid">
+      {meetups.map((meetup) => (
+        <li class="meetup-item" data-meetup data-year={meetup.year}>
+          <Card className="meetup-card h-full p-6">
+            <div class="meetup-meta">
+              <span class="meetup-number">#{String(meetup.number).padStart(2, '0')} Data Meetup</span>
+              <time datetime={meetup.date.replaceAll('.', '-')}>{meetup.date}</time>
+            </div>
+            <h3 class="meetup-topic">{meetup.topic}</h3>
+            <div class="meetup-person">
+              <img src={meetupDemoAvatar.src} alt={meetupDemoAvatar.alt} width="48" height="48" loading="lazy" />
+              <div><p>{meetup.speaker}</p><span>{meetup.role}</span></div>
+            </div>
+            <div class="meetup-footer">
+              {meetup.facebook
+                ? <a href={meetup.facebook} target="_blank" rel="noreferrer">Facebook пост <ExternalLink className="size-3.5" /></a>
+                : <span>Холбоос байхгүй</span>}
+            </div>
+          </Card>
+        </li>
+      ))}
+    </ol>
+    <div class="meetup-pager" aria-label="Уулзалтын жагсаалтын хуудас">
+      <button type="button" id="meetupPrevious" aria-label="Өмнөх картууд"><ChevronLeft className="size-4" />Өмнөх</button>
+      <p id="meetupPage" aria-live="polite"></p>
+      <button type="button" id="meetupNext" aria-label="Дараагийн картууд">Дараагийн<ChevronRight className="size-4" /></button>
+    </div>
+    <p id="meetupStatus" class="sr-only" aria-live="polite"></p>
   </section>
 
   <section class="container section-tight">
@@ -57,12 +82,4 @@ const stats = [
     </ul>
   </section>
 
-  <section class="container cta-wrap">
-    <Card className="cta-card items-start gap-5 p-8 md:p-14" data-reveal>
-      <canvas class="network cta-net" data-seed="17" aria-hidden="true"></canvas>
-      <h2 class="display relative">Илтгэгчээр <span class="dim">оролцох уу?</span></h2>
-      <p class="relative max-w-[46ch] text-muted-foreground leading-relaxed">Өгөгдөлтэй ажилласан туршлагаа хуваалцахыг хүсвэл бидэнтэй холбогдоорой.</p>
-      <a href="/contact/" class={buttonVariants({ size: 'lg' }) + ' relative'}>Холбогдох<ArrowRight /></a>
-    </Card>
-  </section>
 </Base>
