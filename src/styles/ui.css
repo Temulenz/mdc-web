@@ -211,8 +211,20 @@ a:hover .pcard-arrow { background: #fff; color: var(--bg); border-color: #fff; t
 .meetup-slider-controls button:disabled { opacity: .55; }
 .meetup-grid.has-slider-track { scrollbar-width: none; }
 .meetup-grid.has-slider-track::-webkit-scrollbar { display: none; }
-.meetup-grid:has(+ .meetup-slider-track:is(:active, :focus)) { scroll-snap-type: none; }
-.meetup-slider-track { display: block; width: 100%; height: 24px; margin: 0; accent-color: var(--muted); cursor: pointer; }
+.meetup-grid:has(+ .meetup-slider-track:focus-within) { scroll-snap-type: none; }
+.meetup-slider-track { position: relative; display: grid; align-items: center; min-height: 28px; }
+.meetup-slider-track:focus-within { outline: 2px solid var(--muted); outline-offset: 2px; }
+.meetup-slider-track input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.meetup-slider-segments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1vw, 16px); }
+.meetup-slider-segments span { position: relative; height: 3px; background: var(--card-line-hi); }
+.meetup-slider-segments .is-current::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--segment-offset, 0%);
+  width: 42%;
+  background: var(--text);
+}
 @media (max-width: 1000px) { .meetup-grid { grid-auto-columns: calc((100% - 16px) / 2); } }
 @media (max-width: 520px) { .meetup-grid { grid-auto-columns: 100%; } .meetup-card { height: 410px; min-height: 410px; } }
 

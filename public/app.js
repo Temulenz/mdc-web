@@ -264,12 +264,19 @@ function initMeetups() {
   const previous = document.getElementById('meetupPrevious');
   const next = document.getElementById('meetupNext');
   if (!grid || !track || !previous || !next) return;
+  const segments = [...track.parentElement.querySelectorAll('.meetup-slider-segments span')];
 
   const updateControls = () => {
     const maxScroll = grid.scrollWidth - grid.clientWidth;
     const position = maxScroll > 1 ? Math.max(0, Math.min(1, grid.scrollLeft / maxScroll)) : 0;
     track.disabled = maxScroll <= 1;
-    track.value = String(position * 100);
+    track.value = String(Math.round(position * 100));
+    const segmentPosition = position * segments.length;
+    const activeSegment = Math.min(Math.floor(segmentPosition), segments.length - 1);
+    segments.forEach((segment, index) => {
+      segment.classList.toggle('is-current', index === activeSegment);
+    });
+    segments[activeSegment].style.setProperty('--segment-offset', `${(segmentPosition - activeSegment) * 58}%`);
     previous.disabled = grid.scrollLeft <= 1;
     next.disabled = grid.scrollLeft >= maxScroll - 1;
   };
