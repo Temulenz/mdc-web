@@ -191,12 +191,12 @@ a:hover .pcard-arrow { background: #fff; color: var(--bg); border-color: #fff; t
   scrollbar-color: var(--card-line-hi) transparent;
 }
 .meetup-grid:focus-visible { outline-offset: 4px; }
-.meetup-slide { min-width: 0; align-content: start; scroll-snap-align: start; scroll-snap-stop: always; }
-.meetup-item { min-width: 0; }
-.meetup-card { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 18px; height: 430px; min-height: 430px; }
+.meetup-slide { min-width: 0; grid-auto-rows: 1fr; align-content: start; scroll-snap-align: start; scroll-snap-stop: always; }
+.meetup-item { display: grid; min-width: 0; }
+.meetup-card { display: grid; grid-template-rows: auto auto minmax(min-content, 1fr) auto; gap: 18px; min-height: 430px; }
 .meetup-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; }
 .meetup-number { color: var(--tag); }
-.meetup-topic { display: -webkit-box; align-self: start; margin: 0; overflow: hidden; color: var(--text); font-size: 17px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+.meetup-topic { align-self: start; margin: 0; color: var(--text); font-size: 17px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; overflow-wrap: anywhere; }
 .meetup-person { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 16px; }
 .meetup-person img { width: 96px; height: 96px; flex: none; border-radius: 16px; object-fit: cover; object-position: center; border: 1px solid var(--card-line-hi); }
 .meetup-person p { margin: 0; color: var(--text); font-size: 16px; font-weight: 700; line-height: 1.25; }
@@ -213,7 +213,7 @@ a:hover .pcard-arrow { background: #fff; color: var(--bg); border-color: #fff; t
 .meetup-slider-segments a:hover::before { background: var(--muted); }
 .meetup-slider-segments a[aria-current="true"]::before { background: var(--text); }
 .meetup-slider-segments a:focus-visible { outline-offset: 2px; border-radius: 4px; }
-@media (max-width: 520px) { .meetup-card { height: 410px; min-height: 410px; } }
+@media (max-width: 520px) { .meetup-card { min-height: 410px; } }
 
 /* дүрстэй жижиг картууд */
 .icon-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }

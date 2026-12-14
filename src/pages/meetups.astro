@@ -48,7 +48,7 @@ const slides = Array.from({ length: Math.ceil(meetups.length / cardsPerSlide) },
         <ol class="icon-cards meetup-slide" id={`meetupSlide-${index + 1}`} start={index * cardsPerSlide + 1} aria-label={`${index + 1}-р багц`}>
           {slide.map((meetup) => (
             <li class="meetup-item">
-              <Card className="meetup-card h-full p-6">
+              <Card className="meetup-card p-6">
                 <div class="meetup-meta">
                   <span class="meetup-number">#{String(meetup.number).padStart(2, '0')} Data Meetup</span>
                   <time datetime={meetup.date.replaceAll('.', '-')}>{meetup.date}</time>
@@ -57,7 +57,7 @@ const slides = Array.from({ length: Math.ceil(meetups.length / cardsPerSlide) },
                   <img src={meetupDemoAvatar.src} alt={meetupDemoAvatar.alt} width="96" height="96" loading="lazy" />
                   <div><p>{meetup.speaker}</p><span>{meetup.role}</span></div>
                 </div>
-                <h3 class="meetup-topic" title={meetup.topic}>{meetup.topic}</h3>
+                <h3 class="meetup-topic">{meetup.topic}</h3>
                 <div class="meetup-footer">
                   {meetup.facebook
                     ? <a href={meetup.facebook} target="_blank" rel="noreferrer">Facebook пост <ExternalLink className="size-3.5" /></a>
