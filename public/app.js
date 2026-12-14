@@ -268,7 +268,8 @@ function initMeetups() {
   const updateControls = () => {
     const maxScroll = grid.scrollWidth - grid.clientWidth;
     const position = maxScroll > 1 ? Math.max(0, Math.min(1, grid.scrollLeft / maxScroll)) : 0;
-    track.style.setProperty('--slide-position', `${position * 100}%`);
+    track.disabled = maxScroll <= 1;
+    track.value = String(position * 100);
     previous.disabled = grid.scrollLeft <= 1;
     next.disabled = grid.scrollLeft >= maxScroll - 1;
   };
@@ -283,6 +284,11 @@ function initMeetups() {
 
   previous.addEventListener('click', () => slide(-1));
   next.addEventListener('click', () => slide(1));
+  track.addEventListener('input', () => {
+    const maxScroll = grid.scrollWidth - grid.clientWidth;
+    grid.scrollLeft = maxScroll * track.valueAsNumber / 100;
+  });
+  grid.classList.add('has-slider-track');
   grid.addEventListener('scroll', updateControls, { passive: true });
   window.addEventListener('resize', updateControls);
   updateControls();
