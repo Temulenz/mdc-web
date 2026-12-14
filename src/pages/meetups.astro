@@ -63,7 +63,7 @@ const stats = [
     </ol>
     <div class="meetup-slider-track">
       <div class="meetup-slider-segments" aria-hidden="true">
-        <span class="is-current"></span><span></span><span></span>
+        {Array.from({ length: 5 }, (_, index) => <span class={index === 0 ? 'is-current' : undefined}></span>)}
       </div>
       <input id="meetupSliderTrack" type="range" min="0" max="100" value="0" aria-label="Уулзалтын картын байрлал" aria-controls="meetupGrid" disabled />
     </div>
