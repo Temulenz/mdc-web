@@ -261,30 +261,24 @@ function initNetworks() {
 function initMeetups() {
   const grid = document.getElementById('meetupGrid');
   if (!grid) return;
-  const tabs = [...document.querySelectorAll('#yearTabs [role="tab"]')];
   const items = [...grid.querySelectorAll('[data-meetup]')];
   const previous = document.getElementById('meetupPrevious');
   const next = document.getElementById('meetupNext');
   const pageLabel = document.getElementById('meetupPage');
   const status = document.getElementById('meetupStatus');
   const perPage = 4;
-  let year = tabs.find((tab) => tab.getAttribute('aria-selected') === 'true')?.dataset.year ?? items[0]?.dataset.year;
   let page = 0;
 
   const render = () => {
-    const activeItems = items.filter((item) => item.dataset.year === year);
-    const pageCount = Math.ceil(activeItems.length / perPage);
+    const pageCount = Math.ceil(items.length / perPage);
     page = Math.max(0, Math.min(page, pageCount - 1));
-    items.forEach((item) => { item.hidden = true; });
-    activeItems.slice(page * perPage, (page + 1) * perPage).forEach((item) => { item.hidden = false; });
-    tabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.year === year)));
+    items.forEach((item, index) => { item.hidden = index < page * perPage || index >= (page + 1) * perPage; });
     if (pageLabel) pageLabel.textContent = `${page + 1} / ${pageCount}`;
-    if (status) status.textContent = `${year} оны ${page + 1}-р хуудас: ${activeItems.slice(page * perPage, (page + 1) * perPage).length} уулзалт`;
+    if (status) status.textContent = `${page + 1}-р хуудас: ${items.slice(page * perPage, (page + 1) * perPage).length} уулзалт`;
     if (previous) previous.disabled = page === 0;
     if (next) next.disabled = page === pageCount - 1;
   };
 
-  tabs.forEach((tab) => tab.addEventListener('click', () => { year = tab.dataset.year; page = 0; render(); }));
   previous?.addEventListener('click', () => { page -= 1; render(); });
   next?.addEventListener('click', () => { page += 1; render(); });
   render();

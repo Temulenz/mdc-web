@@ -15,7 +15,6 @@ const stats = [
   { n: 165, s: '+', t: '165+', d: 'оролцогч · 2023', c: 'var(--logo-yellow)' },
   { n: 6, s: '', t: '6', d: 'уулзалт · 2024', c: 'var(--logo-magenta)' },
 ];
-const years = [...new Set(meetups.map((meetup) => meetup.year))];
 ---
 <Base title="Сар бүрийн уулзалт">
   <section class="page-head container">
@@ -39,11 +38,8 @@ const years = [...new Set(meetups.map((meetup) => meetup.year))];
   <section class="container section-tight">
     <div class="shead">
       <h2 class="h2 m-0">Уулзалтын <span class="dim">сэдвүүд</span></h2>
-      <div class="segmented" role="tablist" aria-label="Он сонгох" id="yearTabs">
-        {years.map((year, index) => <button type="button" role="tab" aria-selected={index === 0 ? 'true' : 'false'} aria-controls="meetupGrid" data-year={year}>{year}</button>)}
-      </div>
     </div>
-    <ol class="meetup-grid" id="meetupGrid">
+    <ol class="icon-cards meetup-grid" id="meetupGrid">
       {meetups.map((meetup) => (
         <li class="meetup-item" data-meetup data-year={meetup.year}>
           <Card className="meetup-card h-full p-6">
