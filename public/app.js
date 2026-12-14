@@ -265,36 +265,33 @@ function initMeetups() {
   const next = document.getElementById('meetupNext');
   if (!grid || !track || !previous || !next) return;
   const segments = [...track.parentElement.querySelectorAll('.meetup-slider-segments span')];
+  const lastSlide = segments.length - 1;
+  if (lastSlide < 1) return;
+  const maxScroll = () => grid.scrollWidth - grid.clientWidth;
+  const currentSlide = () => Math.round(Math.max(0, Math.min(1, grid.scrollLeft / (maxScroll() || 1))) * lastSlide);
 
   const updateControls = () => {
-    const maxScroll = grid.scrollWidth - grid.clientWidth;
-    const position = maxScroll > 1 ? Math.max(0, Math.min(1, grid.scrollLeft / maxScroll)) : 0;
-    track.disabled = maxScroll <= 1;
-    track.value = String(Math.round(position * 100));
-    const segmentPosition = position * segments.length;
-    const activeSegment = Math.min(Math.floor(segmentPosition), segments.length - 1);
+    const activeSegment = currentSlide();
+    track.disabled = maxScroll() <= 1;
+    track.value = String(activeSegment + 1);
     segments.forEach((segment, index) => {
       segment.classList.toggle('is-current', index === activeSegment);
     });
-    segments[activeSegment].style.setProperty('--segment-offset', `${(segmentPosition - activeSegment) * 58}%`);
-    previous.disabled = grid.scrollLeft <= 1;
-    next.disabled = grid.scrollLeft >= maxScroll - 1;
+    previous.disabled = activeSegment === 0;
+    next.disabled = activeSegment === lastSlide;
   };
 
-  const slide = (direction) => {
-    const gap = parseFloat(getComputedStyle(grid).columnGap);
-    grid.scrollBy({
-      left: direction * (grid.clientWidth + gap),
-      behavior: prefersReducedMotion ? 'instant' : 'smooth',
+  const goToSlide = (index, behavior) => {
+    grid.scrollTo({
+      left: Math.max(0, Math.min(lastSlide, index)) * maxScroll() / lastSlide,
+      behavior,
     });
   };
 
-  previous.addEventListener('click', () => slide(-1));
-  next.addEventListener('click', () => slide(1));
-  track.addEventListener('input', () => {
-    const maxScroll = grid.scrollWidth - grid.clientWidth;
-    grid.scrollLeft = maxScroll * track.valueAsNumber / 100;
-  });
+  const arrowMotion = prefersReducedMotion ? 'instant' : 'smooth';
+  previous.addEventListener('click', () => goToSlide(currentSlide() - 1, arrowMotion));
+  next.addEventListener('click', () => goToSlide(currentSlide() + 1, arrowMotion));
+  track.addEventListener('input', () => goToSlide(track.valueAsNumber - 1, 'instant'));
   grid.classList.add('has-slider-track');
   grid.addEventListener('scroll', updateControls, { passive: true });
   window.addEventListener('resize', updateControls);

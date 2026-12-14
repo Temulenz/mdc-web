@@ -15,6 +15,10 @@ const stats = [
   { n: 165, s: '+', t: '165+', d: 'оролцогч · 2023', c: 'var(--logo-yellow)' },
   { n: 6, s: '', t: '6', d: 'уулзалт · 2024', c: 'var(--logo-magenta)' },
 ];
+const cardsPerSlide = 4;
+const slides = Array.from({ length: Math.ceil(meetups.length / cardsPerSlide) }, (_, index) =>
+  meetups.slice(index * cardsPerSlide, (index + 1) * cardsPerSlide)
+);
 ---
 <Base title="Сар бүрийн уулзалт">
   <section class="page-head container">
@@ -39,33 +43,37 @@ const stats = [
     <div class="shead">
       <h2 class="h2 m-0" id="meetupHeading">Уулзалтын <span class="dim">сэдвүүд</span></h2>
     </div>
-    <ol class="meetup-grid" id="meetupGrid" tabindex="0" aria-labelledby="meetupHeading">
-      {meetups.map((meetup) => (
-        <li class="meetup-item">
-          <Card className="meetup-card h-full p-6">
-            <div class="meetup-meta">
-              <span class="meetup-number">#{String(meetup.number).padStart(2, '0')} Data Meetup</span>
-              <time datetime={meetup.date.replaceAll('.', '-')}>{meetup.date}</time>
-            </div>
-            <div class="meetup-person">
-              <img src={meetupDemoAvatar.src} alt={meetupDemoAvatar.alt} width="96" height="96" loading="lazy" />
-              <div><p>{meetup.speaker}</p><span>{meetup.role}</span></div>
-            </div>
-            <h3 class="meetup-topic" title={meetup.topic}>{meetup.topic}</h3>
-            <div class="meetup-footer">
-              {meetup.facebook
-                ? <a href={meetup.facebook} target="_blank" rel="noreferrer">Facebook пост <ExternalLink className="size-3.5" /></a>
-                : <span>Холбоос байхгүй</span>}
-            </div>
-          </Card>
-        </li>
+    <div class="meetup-grid" id="meetupGrid" tabindex="0" role="region" aria-labelledby="meetupHeading">
+      {slides.map((slide, index) => (
+        <ol class="icon-cards meetup-slide" start={index * cardsPerSlide + 1} aria-label={`${index + 1}-р багц`}>
+          {slide.map((meetup) => (
+            <li class="meetup-item">
+              <Card className="meetup-card h-full p-6">
+                <div class="meetup-meta">
+                  <span class="meetup-number">#{String(meetup.number).padStart(2, '0')} Data Meetup</span>
+                  <time datetime={meetup.date.replaceAll('.', '-')}>{meetup.date}</time>
+                </div>
+                <div class="meetup-person">
+                  <img src={meetupDemoAvatar.src} alt={meetupDemoAvatar.alt} width="96" height="96" loading="lazy" />
+                  <div><p>{meetup.speaker}</p><span>{meetup.role}</span></div>
+                </div>
+                <h3 class="meetup-topic" title={meetup.topic}>{meetup.topic}</h3>
+                <div class="meetup-footer">
+                  {meetup.facebook
+                    ? <a href={meetup.facebook} target="_blank" rel="noreferrer">Facebook пост <ExternalLink className="size-3.5" /></a>
+                    : <span>Холбоос байхгүй</span>}
+                </div>
+              </Card>
+            </li>
+          ))}
+        </ol>
       ))}
-    </ol>
+    </div>
     <div class="meetup-slider-track">
       <div class="meetup-slider-segments" aria-hidden="true">
-        {Array.from({ length: 5 }, (_, index) => <span class={index === 0 ? 'is-current' : undefined}></span>)}
+        {slides.map((_, index) => <span class={index === 0 ? 'is-current' : undefined}></span>)}
       </div>
-      <input id="meetupSliderTrack" type="range" min="0" max="100" value="0" aria-label="Уулзалтын картын байрлал" aria-controls="meetupGrid" disabled />
+      <input id="meetupSliderTrack" type="range" min="1" max={slides.length} value="1" aria-label="Уулзалтын багц" aria-controls="meetupGrid" disabled />
     </div>
     <div class="meetup-slider-controls" role="group" aria-label="Уулзалтын картыг гүйлгэх">
       <button type="button" id="meetupPrevious" aria-controls="meetupGrid" aria-label="Өмнөх картууд" disabled><ChevronLeft className="size-4" /></button>
