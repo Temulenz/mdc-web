@@ -182,6 +182,7 @@ a:hover .pcard-arrow { background: #fff; color: var(--bg); border-color: #fff; t
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 100%;
+  column-gap: 16px;
   margin: 0;
   padding: 0 0 8px;
   list-style: none;
