@@ -61,9 +61,10 @@ const stats = [
         </li>
       ))}
     </ol>
-    <div class="meetup-slider-controls" id="meetupSliderControls" role="group" aria-label="Уулзалтын картыг гүйлгэх" hidden>
-      <button type="button" id="meetupPrevious" aria-controls="meetupGrid" aria-label="Өмнөх картууд"><ChevronLeft className="size-4" /></button>
-      <button type="button" id="meetupNext" aria-controls="meetupGrid" aria-label="Дараагийн картууд"><ChevronRight className="size-4" /></button>
+    <div class="meetup-slider-controls" role="group" aria-label="Уулзалтын картыг гүйлгэх">
+      <button type="button" id="meetupPrevious" aria-controls="meetupGrid" aria-label="Өмнөх картууд" disabled><ChevronLeft className="size-4" /></button>
+      <span class="meetup-slider-track" id="meetupSliderTrack" aria-hidden="true"></span>
+      <button type="button" id="meetupNext" aria-controls="meetupGrid" aria-label="Дараагийн картууд" disabled><ChevronRight className="size-4" /></button>
     </div>
   </section>
 

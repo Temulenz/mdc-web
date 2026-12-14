@@ -260,14 +260,15 @@ function initNetworks() {
 
 function initMeetups() {
   const grid = document.getElementById('meetupGrid');
-  const controls = document.getElementById('meetupSliderControls');
+  const track = document.getElementById('meetupSliderTrack');
   const previous = document.getElementById('meetupPrevious');
   const next = document.getElementById('meetupNext');
-  if (!grid || !controls || !previous || !next) return;
+  if (!grid || !track || !previous || !next) return;
 
   const updateControls = () => {
     const maxScroll = grid.scrollWidth - grid.clientWidth;
-    controls.hidden = maxScroll <= 1;
+    const position = maxScroll > 1 ? Math.max(0, Math.min(1, grid.scrollLeft / maxScroll)) : 0;
+    track.style.setProperty('--slide-position', `${position * 100}%`);
     previous.disabled = grid.scrollLeft <= 1;
     next.disabled = grid.scrollLeft >= maxScroll - 1;
   };
