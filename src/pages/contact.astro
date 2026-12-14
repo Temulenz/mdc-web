@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Холбогдох">
+  <section class="page-head container">
+    <p class="label"><span>04</span>Холбогдох</p>
+    <h1 class="page-title">Хамтдаа <span class="dim">бүтээе</span></h1>
+    <p class="lead-sm">Хамтран ажиллах болон санал хүсэлтээ доорх и-мэйл хаяг, утсаар илгээнэ үү. Баярлалаа.</p>
+  </section>
+  <section class="container section-tight contact-grid">
+    <dl class="contact-list">
+      <div><dt>И-мэйл</dt><dd>[И-МЭЙЛ]</dd></div>
+      <div><dt>Утас</dt><dd>[УТАС]</dd></div>
+      <div><dt>Хаяг</dt><dd>Улаанбаатар, Монгол Улс</dd></div>
+    </dl>
+    <form class="contact-form" id="contactForm" novalidate>
+      <div class="field-row">
+        <label class="field">Нэр<input name="name" type="text" autocomplete="name" required></label>
+        <label class="field">И-мэйл<input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label class="field">Сэдэв
+        <select name="topic">
+          <option>Гишүүн болох</option>
+          <option>Төсөл хамтран хэрэгжүүлэх</option>
+          <option>Илтгэгчээр оролцох</option>
+          <option>Бусад</option>
+        </select>
+      </label>
+      <label class="field">Зурвас<textarea name="message" rows="5" required></textarea></label>
+      <p class="form-error" id="formError" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary">Илгээх</button>
+      <p class="form-success" id="formSuccess" role="status" hidden>Баярлалаа! Таны зурвасыг хүлээн авлаа. (Демо: одоогоор хаашаа ч илгээгдэхгүй.)</p>
+    </form>
+  </section>
+</Base>

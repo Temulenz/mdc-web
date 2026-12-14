@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Сар бүрийн уулзалт">
+  <section class="page-head container">
+    <p class="label"><span>02</span>Сар бүрийн уулзалт</p>
+    <h1 class="page-title">Монголын <span class="dim">Дата Клуб</span></h1>
+    <p class="lead-sm">Монголын Дата Клуб нь “Хөгжлийн төлөө өгөгдөл” ТББ-ын дэргэд 2022 онд байгуулагдсан хамт олны нэгдэл. Эрхэм зорилго — Монголд өгөгдлийн соёлыг түгээн дэлгэрүүлж, өгөгдөл ашиглах чадварыг хөгжүүлэх.</p>
+  </section>
+
+  <section class="container section-tight">
+    <div class="stats">
+      <div class="stat"><span class="stat-num" data-count="12">12</span><span class="stat-label">уулзалт · 2023</span></div>
+      <div class="stat"><span class="stat-num" data-count="165" data-suffix="+">165+</span><span class="stat-label">оролцогч · 2023</span></div>
+      <div class="stat"><span class="stat-num" data-count="6">6</span><span class="stat-label">уулзалт · 2024 (1–7 сар)</span></div>
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <div class="section-head">
+      <h2 class="h2">Уулзалтын <span class="dim">сэдвүүд</span></h2>
+      <div class="segmented" role="tablist" aria-label="Он сонгох" id="yearTabs">
+        <button type="button" role="tab" aria-selected="true" data-year="2023">2023</button>
+        <button type="button" role="tab" aria-selected="false" data-year="2024">2024</button>
+      </div>
+    </div>
+    <ol class="meetup-list" id="meetupList" aria-live="polite"></ol>
+  </section>
+
+  <section class="container section-tight">
+    <h2 class="h2">Клубын <span class="dim">үйл ажиллагаа</span></h2>
+    <ul class="values">
+      <li><span>01</span>Өгөгдөлд төвлөрсөн уулзалт</li>
+      <li><span>02</span>Чадавх бэхжүүлэх сургалт</li>
+      <li><span>03</span>Дата үзэсгэлэн, уралдаан</li>
+      <li><span>04</span>Жижиг төсөл, нийгмийн аян</li>
+    </ul>
+  </section>
+
+  <section class="container cta-band-wrap">
+    <div class="cta-band">
+      <h2 class="display">Илтгэгчээр <span class="dim">оролцох уу?</span></h2>
+      <p class="lead-sm">Өгөгдөлтэй ажилласан туршлагаа хуваалцахыг хүсвэл бидэнтэй холбогдоорой.</p>
+      <a href="/contact/" class="btn btn-primary">Холбогдох</a>
+    </div>
+  </section>
+</Base>

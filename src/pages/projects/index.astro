@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Төслүүд">
+  <section class="page-head container">
+    <p class="label"><span>01</span>Төслүүд</p>
+    <h1 class="page-title">Өгөгдлөөр <span class="dim">хийсэн ажил</span></h1>
+    <p class="lead-sm">Нээлттэй засаглал, хотын судалгаа, боловсролын чиглэлээр өгөгдөлд тулгуурлан хэрэгжүүлсэн төслүүд.</p>
+  </section>
+  <section class="container section-tight">
+    <div class="chips" role="group" aria-label="Төслийг ангиллаар шүүх" id="projectFilters">
+      <button type="button" class="chip is-active" data-filter="all">Бүгд</button>
+      <button type="button" class="chip" data-filter="gov">Засаглал</button>
+      <button type="button" class="chip" data-filter="city">Хот</button>
+      <button type="button" class="chip" data-filter="edu">Боловсрол</button>
+    </div>
+    <div class="project-grid" id="projectGrid">
+      {projects.map((p) => <ProjectCard p={p} />)}
+    </div>
+    <p class="empty-note" id="projectEmpty" hidden>Энэ ангилалд төсөл алга.</p>
+  </section>
+</Base>

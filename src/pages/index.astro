@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const latest = [
+  ['Э.Пүрэвдорж', 'Худалдааны салбар дахь их өгөгдөл ба хүнсний аюулгүй байдал', '2024'],
+  ['Д.Цэрэнжав', 'Төрийн цахим платформууд дахь өгөгдлийн чанар, хүртээмж', '2024'],
+  ['Simone Bocca', 'Data quality and interoperability: knowledge graph construction', '2024'],
+  ['Д.Бадамдаш', '“Монгол Улсын сонгууль 1992–2021” эмхэтгэлийн танилцуулга', '2024'],
+];
+---
+<Base>
+  <!-- HERO -->
+  <section class="hero">
+    <canvas id="heroFx" class="hero-ribbon" aria-hidden="true"></canvas>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <p class="eyebrow">Хөгжлийн төлөө өгөгдөл ТББ · 2021 оноос</p>
+      <h1 class="hero-title"><span class="line"><span>Өгөгдөл</span></span><span class="line"><span class="dim">биднийг</span></span><span class="line"><span>холбодог.</span></span></h1>
+      <p class="hero-lead">Төрийн нээлттэй өгөгдлийг холбож, шинжилж, олон нийтэд ойлгомжтой хүргэдэг дата шинжээч, сэтгүүлч, судлаачдын хамт олон.</p>
+      <div class="hero-cta">
+        <a href="/projects/" class="btn btn-primary">Төслүүдийг үзэх</a>
+        <a href="/meetups/" class="link-underline">Сар бүрийн уулзалт</a>
+      </div>
+    </div>
+    <div class="container hero-stats-wrap">
+      <dl class="hero-stats">
+        <div><dt class="stat-num" data-count="300000" data-suffix="+">300,000+</dt><dd>мөр төрийн өгөгдлийг холбосон</dd></div>
+        <div><dt class="stat-num" data-count="3000">3,000</dt><dd>охинд STEM мэргэжлийг танилцуулсан</dd></div>
+        <div><dt class="stat-num" data-count="20" data-suffix="+">20+</dt><dd>сэтгүүлчийг дата сэтгүүл зүйд сургасан</dd></div>
+        <div><dt class="stat-num" data-count="18">18</dt><dd>сар бүрийн дата уулзалт</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- СЭДВИЙН ТУУЗ -->
+  <section class="ticker" aria-label="Уулзалтын сэдвүүд">
+    <div class="ticker-track">
+      <ul class="ticker-list">
+        <li>Нээлттэй өгөгдөл</li><li>Ухаалаг хот</li><li>Төрийн худалдан авалт</li><li>Дата сэтгүүл зүй</li>
+        <li>Орон зайн өгөгдөл</li><li>Мэдлэгийн граф</li><li>Хот төлөвлөлт</li><li>Нийслэлийн төсөв</li>
+        <li>STEM боловсрол</li><li>Data collaboration</li><li>Сонгуулийн өгөгдөл</li><li>Хүнсний аюулгүй байдал</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ТӨСЛҮҮД -->
+  <section class="section container">
+    <div class="section-head">
+      <div>
+        <p class="label"><span>01</span>Төслүүд</p>
+        <h2 class="display">Өгөгдлөөр <span class="dim">хийсэн ажил</span></h2>
+      </div>
+      <a href="/projects/" class="link-arrow">Бүх төсөл <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="project-grid">
+      {projects.slice(0, 3).map((p) => <ProjectCard p={p} />)}
+    </div>
+  </section>
+
+  <!-- УУЛЗАЛТ -->
+  <section class="section-band">
+    <div class="container section split">
+      <div>
+        <p class="label"><span>02</span>Сар бүрийн уулзалт</p>
+        <h2 class="display">Монголын <span class="dim">Дата Клуб</span></h2>
+        <p class="lead-sm">2023 оноос хойш сар бүр дата сонирхогчид, экспертүүд нэг дор цуглаж туршлагаа хуваалцдаг.</p>
+        <a href="/meetups/" class="link-arrow">Бүх уулзалт <span aria-hidden="true">→</span></a>
+      </div>
+      <ol class="row-list">
+        {latest.map(([who, title, year]) => (
+          <li><span class="row-year">{year}</span><span class="row-title">{title}</span><span class="row-who">{who}</span></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ТУХАЙ -->
+  <section class="section container split">
+    <div>
+      <p class="label"><span>03</span>Бидний тухай</p>
+      <h2 class="display">Өгөгдөлд түшиглэн <span class="dim">эерэг өөрчлөлт</span></h2>
+    </div>
+    <div>
+      <p class="lead-sm">“Хөгжлийн төлөө өгөгдөл” НҮТББ нь 2021 онд мэдээлэл технологи, өгөгдлийн шинжлэх ухаан, сэтгүүл зүй, засаглал судлалын ур чадварыг нэгтгэж, клубын зарчмаар байгуулагдсан.</p>
+      <a href="/about/" class="link-arrow">Дэлгэрэнгүй <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- ХОЛБОГДОХ -->
+  <section class="container cta-band-wrap">
+    <div class="cta-band">
+      <h2 class="display">Хамтдаа <span class="dim">бүтээе</span></h2>
+      <p class="lead-sm">Гишүүн болох, төсөл хамтран хэрэгжүүлэх, илтгэгчээр оролцох — бидэнтэй холбогдоорой.</p>
+      <a href="/contact/" class="btn btn-primary">Холбогдох</a>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="mn" data-theme="spectrum">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Хөгжлийн төлөө өгөгдөл — Монголын Дата Клуб</title>
+  <meta name="description" content="Хөгжлийн төлөө өгөгдөл ТББ ба Монголын Дата Клуб: өгөгдөлд түшиглэн нийгэмд эерэг өөрчлөлт бий болгоно.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="container header-row">
+    <a href="#top" class="brand" aria-label="Нүүр хуудас">
+      <svg class="brand-mark" viewBox="0 0 200 92" aria-hidden="true" fill="none" stroke-linecap="round" stroke-width="18">
+        <path d="M12 76V46a17 17 0 0 1 34 0v30" stroke="#F6C445"/>
+        <path d="M46 46a17 17 0 0 1 34 0v30" stroke="#5ED6E0" opacity=".9"/>
+        <circle cx="114" cy="56" r="18" stroke="#5B7BF7"/>
+        <path d="M132 12v62" stroke="#F6C445" opacity=".9"/>
+        <path d="M184 44a18 18 0 1 0 0 24" stroke="#E43BEF" opacity=".9"/>
+        <circle cx="46" cy="40" r="7" fill="#6EE7B0" stroke="none"/>
+        <circle cx="184" cy="68" r="7" fill="#6EE7B0" stroke="none"/>
+      </svg>
+      <span class="brand-name">Хөгжлийн төлөө<br>өгөгдөл</span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Үндсэн цэс">
+      <a href="#projects">Төслүүд</a>
+      <a href="#club">Дата клуб</a>
+      <a href="#about">Бидний тухай</a>
+      <a href="#contact" class="nav-mobile-only">Холбоо барих</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="theme-picker">
+        <button type="button" class="theme-btn" id="themeBtn" aria-haspopup="listbox" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg>
+          <span>Загвар · <b id="themeLabel">Спектр</b></span>
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+        </button>
+        <ul class="theme-menu" id="themeMenu" role="listbox" aria-label="Загвар сонгох" hidden>
+          <li role="option" data-theme="spectrum" tabindex="0"><span class="sw sw-spectrum"></span>Спектр</li>
+          <li role="option" data-theme="indigo" tabindex="0"><span class="sw sw-indigo"></span>Индиго</li>
+          <li role="option" data-theme="light" tabindex="0"><span class="sw sw-light"></span>Цайвар</li>
+        </ul>
+      </div>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-controls="mainNav" aria-expanded="false" aria-label="Цэс нээх">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <canvas id="ribbon" class="hero-ribbon" aria-hidden="true"></canvas>
+    <div class="container hero-inner">
+      <p class="eyebrow">Монголын Дата Клуб</p>
+      <h1 class="hero-title">Өгөгдөл<br>биднийг<br><span class="accent">холбодог.</span></h1>
+      <p class="hero-lead">Хот төлөвлөлт, сэтгүүл зүй, технологийн уулзвар дээр өгөгдөлтэй ажилладаг хүмүүс туршлагаа хуваалцдаг.</p>
+      <div class="hero-cta">
+        <a href="#club" class="btn btn-primary">Уулзалтуудыг үзэх</a>
+        <a href="#projects" class="link-underline">Төслүүд</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CLUB ARCHIVE (preview) ============ -->
+  <section class="section container archive" aria-labelledby="archiveTitle">
+    <div class="archive-side">
+      <p class="eyebrow">Клубын архив</p>
+      <h2 id="archiveTitle" class="display">Уулзалтын тэмдэглэл</h2>
+      <p class="muted">2023 оны уулзалтуудаас</p>
+      <a href="#club" class="link-underline">Бусад сэдвийг үзэх</a>
+    </div>
+    <ul class="archive-list">
+      <li><span class="tag">Орон зайн өгөгдөл</span><span class="title">Орон зайн нээлттэй өгөгдлийг ашиглах нь</span><span class="who">Л.Бямбацэцэг</span></li>
+      <li><span class="tag">Хот төлөвлөлт</span><span class="title">Хот төлөвлөлтөд дататай оролцъё</span><span class="who">З.Туяа</span></li>
+      <li><span class="tag">Ухаалаг хот</span><span class="title">Ухаалаг хот ба нээлттэй өгөгдөл</span><span class="who">Исаак Ким</span></li>
+    </ul>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="section container" id="projects" aria-labelledby="projectsTitle">
+    <div class="section-head">
+      <h2 id="projectsTitle" class="display">Онцлох төслүүд</h2>
+      <div class="chips" role="group" aria-label="Төслийг ангиллаар шүүх" id="projectFilters">
+        <button type="button" class="chip is-active" data-filter="all">Бүгд</button>
+        <button type="button" class="chip" data-filter="city">Хот</button>
+        <button type="button" class="chip" data-filter="gov">Засаглал</button>
+        <button type="button" class="chip" data-filter="edu">Боловсрол</button>
+      </div>
+    </div>
+
+    <div class="project-grid" id="projectGrid">
+      <article class="project" data-cat="city">
+        <a href="#projects" class="project-link">
+          <div class="project-media media-route">
+            <svg viewBox="0 0 400 190" aria-hidden="true">
+              <path d="M30 140 C 120 60, 200 190, 280 110 S 360 40, 380 30" fill="none" stroke="#9aa3b5" stroke-width="22" stroke-linecap="round"/>
+              <path d="M30 140 C 120 60, 200 190, 280 110 S 360 40, 380 30" fill="none" stroke="#0f1626" stroke-width="2" stroke-dasharray="8 8"/>
+              <g fill="#2EC4F1"><circle cx="70" cy="110" r="7"/><circle cx="150" cy="108" r="7"/><circle cx="230" cy="135" r="7"/><circle cx="300" cy="95" r="7"/></g>
+              <circle cx="380" cy="30" r="9" fill="#F6E05E"/>
+              <text x="300" y="30" fill="#F6E05E" font-size="15" font-weight="800">САЙНШАНД</text>
+              <text x="250" y="178" fill="#F6E05E" font-size="15" font-weight="800">УЛААНБААТАР</text>
+            </svg>
+          </div>
+          <p class="project-tag">Хотын судалгаа</p>
+          <h3 class="project-title">Улаанбаатарын зорчилт</h3>
+          <p class="project-desc">Автомашины бүртгэл, хөдөлгөөний камерын өгөгдлөөр хотын зорчилтыг судалсан ажил.</p>
+        </a>
+      </article>
+
+      <article class="project" data-cat="gov">
+        <a href="#projects" class="project-link">
+          <div class="project-media media-network"><canvas class="network" aria-hidden="true"></canvas></div>
+          <p class="project-tag">Нээлттэй засаглал</p>
+          <h3 class="project-title">Төрийн өмчит компаниудын өгөгдөл</h3>
+          <p class="project-desc">[Төслийн товч тайлбар]</p>
+        </a>
+      </article>
+
+      <article class="project" data-cat="edu">
+        <a href="#projects" class="project-link">
+          <div class="project-media media-photo"><span>Зураг: STEM гарын авлага</span></div>
+          <p class="project-tag">STEM боловсрол</p>
+          <h3 class="project-title">Уул уурхай ба эмэгтэйчүүд</h3>
+          <p class="project-desc">Мэргэжлээ сонгож буй охидод уул уурхайн салбарын STEM мэргэжлүүдийг танилцуулах НҮБ-тай хамтарсан төсөл.</p>
+        </a>
+      </article>
+
+      <article class="project" data-cat="edu">
+        <a href="#projects" class="project-link">
+          <div class="project-media media-photo alt"><span>Зураг: Datastory</span></div>
+          <p class="project-tag">Инкубаци</p>
+          <h3 class="project-title">Datastory инкубацийн хөтөлбөр</h3>
+          <p class="project-desc">[Төслийн товч тайлбар]</p>
+        </a>
+      </article>
+    </div>
+    <p class="empty-note" id="projectEmpty" hidden>Энэ ангилалд төсөл алга.</p>
+  </section>
+
+  <!-- ============ DATA CLUB ============ -->
+  <section class="section-band" id="club" aria-labelledby="clubTitle">
+    <div class="container section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Монголын Дата Клуб</p>
+          <h2 id="clubTitle" class="display">Сар бүрийн дата уулзалт</h2>
+        </div>
+        <div class="segmented" role="tablist" aria-label="Он сонгох" id="yearTabs">
+          <button type="button" role="tab" aria-selected="true" data-year="2023">2023</button>
+          <button type="button" role="tab" aria-selected="false" data-year="2024">2024</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span class="stat-num" data-count="12">0</span><span class="stat-label">уулзалт · 2023</span></div>
+        <div class="stat"><span class="stat-num" data-count="165" data-suffix="+">0</span><span class="stat-label">оролцогч · 2023</span></div>
+        <div class="stat"><span class="stat-num" data-count="6">0</span><span class="stat-label">уулзалт · 2024 (1–7 сар)</span></div>
+      </div>
+
+      <ol class="meetup-list" id="meetupList" aria-live="polite"></ol>
+
+      <div class="club-about">
+        <p>Монголын Дата Клуб нь “Хөгжлийн төлөө өгөгдөл” ТББ-ын дэргэд 2022 онд байгуулагдсан хамт олны нэгдэл. Эрхэм зорилго нь <b>Монголд өгөгдлийн соёлыг түгээн дэлгэрүүлж, өгөгдөл ашиглах чадварыг хөгжүүлэх</b>.</p>
+        <ul class="pill-list">
+          <li>Өгөгдөлд төвлөрсөн уулзалт</li>
+          <li>Чадавх бэхжүүлэх сургалт</li>
+          <li>Дата үзэсгэлэн, уралдаан</li>
+          <li>Жижиг төсөл, нийгмийн аян</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section container" id="about" aria-labelledby="aboutTitle">
+    <div class="about-grid">
+      <div>
+        <p class="eyebrow">Бидний тухай</p>
+        <h2 id="aboutTitle" class="display">Өгөгдөлд түшиглэн эерэг өөрчлөлт</h2>
+      </div>
+      <div class="about-text">
+        <p>“Хөгжлийн төлөө өгөгдөл” НҮТББ нь 2021 оны 6 дугаар сард мэдээлэл технологи, өгөгдлийн шинжлэх ухаан, сэтгүүл зүй, засаглал судлал болон салбарын мэргэшсэн зөвлөхүүдийн ур чадварыг нэгтгэж, клубын зарчмаар байгуулагдсан.</p>
+      </div>
+    </div>
+
+    <div class="vm-grid">
+      <div class="vm-card"><h3>Алсын хараа</h3><p>Нийгэмд эерэг өөрчлөлт авчрах өгөгдлийн баялгийг бүтээж, шинэ мэдлэг түгээдэг дата экселлэнс төв байна.</p></div>
+      <div class="vm-card"><h3>Эрхэм зорилго</h3><p>Монгол Улсын эдийн засгийн голлох салбаруудад сайн засаглалыг бэхжүүлэхийн төлөө өгөгдлийн экосистемийг бүрдүүлнэ.</p></div>
+    </div>
+
+    <ul class="values">
+      <li><span>01</span>Ёс зүйтэй, мэргэжлийн хамт олон</li>
+      <li><span>02</span>Дэвшилтэт технологи</li>
+      <li><span>03</span>Оролцоонд тулгуурласан хамтын ажиллагаа</li>
+      <li><span>04</span>Нийгмийн инновац, энтрепренер сэтгэлгээ</li>
+    </ul>
+
+    <h3 class="sub-title">Үүсгэн байгуулагчид</h3>
+    <div class="founders">
+      <article class="founder">
+        <div class="avatar" aria-hidden="true">БД</div>
+        <div>
+          <h4>Б.Дэлгэрмаа</h4>
+          <p>2010 оноос уул уурхайн салбарын ил тод байдал, хамтын засаглал, төрийн нээлттэй өгөгдлийн чиглэлээр олон улсын төсөлд зөвлөх, судлаачаар ажиллаж байна. Бритиш Колумбын их сургууль (2017), Оксфордын их сургуульд (2020) зочин судлаач. 2019 онд “Ус ба уул уурхай” залуучуудын хакатоныг зохион байгуулсан.</p>
+          <button type="button" class="more" aria-expanded="false">Дэлгэрэнгүй</button>
+          <p class="more-text" hidden>Төрийн удирдлагын магистр, бизнесийн удирдлагын бакалавр. 2026 онд АНУ-ын Georgetown Их сургуульд харилцаа холбоо, соёл ба технологийн чиглэлээр хоёр дахь магистраа хамгаалсан. Оксфордын эрдэмтэдтэй хамтран Routledge-д өгүүлэл хэвлүүлсэн.</p>
+        </div>
+      </article>
+      <article class="founder">
+        <div class="avatar" aria-hidden="true">АД</div>
+        <div>
+          <h4>А.Дарамбазар</h4>
+          <p>Рио Тинто компанийн Operational Data Platform хэлтсийн аналист. Япон улсын Васэда их сургуулийг засгийн газрын тэтгэлгээр утасгүй холбооны инженерээр төгссөн.</p>
+          <button type="button" class="more" aria-expanded="false">Дэлгэрэнгүй</button>
+          <p class="more-text" hidden>Дата анализ, инженерингийн чиглэлээр давхар мэргэшсэн. Data hackathon-д оролцогч, шүүгч, ментороор ажилласан. 2017 оноос ШУТИС-ийн Мэдээлэл, холбоо харилцааны сургуульд докторын зэрэг горилж буй.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section-band" id="contact" aria-labelledby="contactTitle">
+    <div class="container section contact-grid">
+      <div>
+        <p class="eyebrow">Хамтран ажиллах</p>
+        <h2 id="contactTitle" class="display">Хамтдаа бүтээе</h2>
+        <p class="muted">Хамтран ажиллах болон санал хүсэлтээ доорх и-мэйл хаяг, утсаар илгээнэ үү. Баярлалаа.</p>
+        <dl class="contact-list">
+          <div><dt>И-мэйл</dt><dd>[И-МЭЙЛ]</dd></div>
+          <div><dt>Утас</dt><dd>[УТАС]</dd></div>
+          <div><dt>Хаяг</dt><dd>Улаанбаатар, Монгол Улс</dd></div>
+        </dl>
+      </div>
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="field-row">
+          <label class="field">Нэр<input name="name" type="text" autocomplete="name" required></label>
+          <label class="field">И-мэйл<input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <label class="field">Сэдэв
+          <select name="topic">
+            <option>Гишүүн болох</option>
+            <option>Төсөл хамтран хэрэгжүүлэх</option>
+            <option>Илтгэгчээр оролцох</option>
+            <option>Бусад</option>
+          </select>
+        </label>
+        <label class="field">Зурвас<textarea name="message" rows="5" required></textarea></label>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary">Илгээх</button>
+        <p class="form-success" id="formSuccess" role="status" hidden>Баярлалаа! Таны зурвасыг хүлээн авлаа. (Демо: одоогоор хаашаа ч илгээгдэхгүй.)</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <span>© Хөгжлийн төлөө өгөгдөл ТББ · Монголын Дата Клуб</span>
+    <span class="footer-tag">data → talents → insight → impact</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

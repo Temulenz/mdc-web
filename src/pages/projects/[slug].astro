@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCover from '../../components/ProjectCover.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((p, i) => ({ params: { slug: p.id }, props: { p, next: all[(i + 1) % all.length] } }));
+}
+const { p, next } = Astro.props;
+const { Content } = await render(p);
+---
+<Base title={p.data.short} description={p.data.summary}>
+  <article>
+    <header class="page-head container">
+      <a href="/projects/" class="back-link"><span aria-hidden="true">←</span> Бүх төсөл</a>
+      <div class="project-meta"><span class="project-tag">{p.data.tag}</span><span class="project-period">{p.data.period}</span></div>
+      <h1 class="page-title project-page-title">{p.data.title}</h1>
+      <p class="lead-sm">{p.data.summary}</p>
+    </header>
+    <div class="container project-hero"><ProjectCover kind={p.data.cover} /></div>
+    <div class="container prose-wrap">
+      <div class="prose"><Content /></div>
+    </div>
+    <nav class="container next-project" aria-label="Дараагийн төсөл">
+      <a href={`/projects/${next.id}/`}>
+        <span class="label"><span>→</span>Дараагийн төсөл</span>
+        <span class="next-title">{next.data.short}</span>
+      </a>
+    </nav>
+  </article>
+</Base>

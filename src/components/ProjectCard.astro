@@ -1,0 +1,14 @@
+---
+import ProjectCover from './ProjectCover.astro';
+interface Props { p: any; }
+const { p } = Astro.props;
+---
+<article class="project" data-cat={p.data.cat}>
+  <a href={`/projects/${p.id}/`} class="project-link">
+    <ProjectCover kind={p.data.cover} />
+    <div class="project-meta"><span class="project-tag">{p.data.tag}</span><span class="project-period">{p.data.period}</span></div>
+    <h3 class="project-title">{p.data.short}</h3>
+    <p class="project-desc">{p.data.summary}</p>
+    <span class="project-more">{p.data.soon ? 'Удахгүй' : 'Дэлгэрэнгүй'} <span aria-hidden="true">→</span></span>
+  </a>
+</article>
