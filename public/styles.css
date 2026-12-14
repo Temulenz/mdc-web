@@ -764,3 +764,8 @@ body { background: var(--bg); color: var(--text); }
 
 /* файлгүй үед хоосон хайрцаг намхан байна; жинхэнэ зураг ирэхэд ratio-гоо авна */
 .figure.is-empty .figure-ph { aspect-ratio: auto !important; min-height: 200px; }
+
+/* 404 */
+.hero-404 { min-height: calc(100svh - 80px); display: flex; align-items: center; }
+.hero-404 .hero-inner > * { max-width: min(560px, 50%); }
+@media (max-width: 900px) { .hero-404 .hero-inner > * { max-width: 100%; } }

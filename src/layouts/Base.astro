@@ -1,9 +1,11 @@
 ---
 // Бүх хуудсанд нийтлэг: толгой, цэс, хөл
-interface Props { title?: string; description?: string; }
-const { title, description = 'Хөгжлийн төлөө өгөгдөл ТББ ба Монголын Дата Клуб: өгөгдөлд түшиглэн нийгэмд эерэг өөрчлөлт бий болгоно.' } = Astro.props;
+interface Props { title?: string; description?: string; image?: string; noindex?: boolean; }
+const { title, image = '/og-image.png', noindex = false, description = 'Хөгжлийн төлөө өгөгдөл ТББ ба Монголын Дата Клуб: өгөгдөлд түшиглэн нийгэмд эерэг өөрчлөлт бий болгоно.' } = Astro.props;
 const fullTitle = title ? `${title} — Хөгжлийн төлөө өгөгдөл` : 'Хөгжлийн төлөө өгөгдөл — Монголын Дата Клуб';
 const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
 const nav = [
   { href: '/projects/', label: 'Төслүүд' },
   { href: '/meetups/', label: 'Сар бүрийн уулзалт' },
@@ -18,6 +20,23 @@ const isCurrent = (href: string) => path.startsWith(href);
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{fullTitle}</title>
   <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  {noindex && <meta name="robots" content="noindex">}
+  <meta name="theme-color" content="#0F1420">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="sitemap" href="/sitemap.xml">
+  <!-- Facebook / Messenger / LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="mn_MN">
+  <meta property="og:site_name" content="Хөгжлийн төлөө өгөгдөл">
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={ogImage}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
