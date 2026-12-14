@@ -1,0 +1,21 @@
+---
+/* Зураг эсвэл бэлэн инфографик. src байхгүй бол хоосон хайрцаг (файл ирэхэд src нэмэхэд л болно). */
+interface Props {
+  kind: 'image' | 'infographic'; src?: string; alt: string;
+  caption?: string; credit?: string; ratio?: string; wide?: boolean;
+}
+const { kind, src, alt, caption, credit, ratio = '16/10', wide = false } = Astro.props;
+---
+<figure class:list={['figure', `figure-${kind}`, { wide, 'is-empty': !src }]}>
+  {src
+    ? <img src={src} alt={alt} loading="lazy" decoding="async" style={`aspect-ratio:${ratio}`} />
+    : (
+      <div class="figure-ph" style={`aspect-ratio:${ratio}`} role="img" aria-label={alt}>
+        <span class="figure-ph-kind">{kind === 'infographic' ? 'Инфографик' : 'Зураг'} · удахгүй</span>
+        <span class="figure-ph-alt">{alt}</span>
+      </div>
+    )}
+  {(caption || credit) && (
+    <figcaption>{caption}{credit && <span class="credit"> · {credit}</span>}</figcaption>
+  )}
+</figure>

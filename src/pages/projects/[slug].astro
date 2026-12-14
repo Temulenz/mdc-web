@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProjectCover from '../../components/ProjectCover.astro';
+import MediaList from '../../components/MediaList.astro';
 import { getCollection, render } from 'astro:content';
 export async function getStaticPaths() {
   const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -17,7 +18,8 @@ const { Content } = await render(p);
       <h1 class="page-title project-page-title">{p.data.title}</h1>
       <p class="lead-sm">{p.data.summary}</p>
     </header>
-    <div class="container project-hero"><ProjectCover kind={p.data.cover} /></div>
+    <div class="container project-hero"><ProjectCover kind={p.data.cover} image={p.data.coverImage} alt={p.data.short} /></div>
+    {p.data.media.length > 0 && <section class="container media-section" aria-label="Инфографик ба зураг"><MediaList items={p.data.media} /></section>}
     <div class="container prose-wrap">
       <div class="prose"><Content /></div>
     </div>

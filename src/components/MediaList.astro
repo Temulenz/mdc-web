@@ -1,0 +1,13 @@
+---
+import Chart from './Chart.astro';
+import Figure from './Figure.astro';
+interface Props { items: any[]; }
+const { items } = Astro.props;
+---
+{items.length > 0 && (
+  <div class="media-list">
+    {items.map((m) => m.kind === 'chart'
+      ? <Chart id={m.dataset} wide={m.wide} />
+      : <Figure {...m} />)}
+  </div>
+)}

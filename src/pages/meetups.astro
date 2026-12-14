@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Chart from '../components/Chart.astro';
 ---
 <Base title="Сар бүрийн уулзалт">
   <section class="page-head container">
@@ -14,6 +15,7 @@ import Base from '../layouts/Base.astro';
       <div class="stat"><span class="stat-num" data-count="165" data-suffix="+">165+</span><span class="stat-label">оролцогч · 2023</span></div>
       <div class="stat"><span class="stat-num" data-count="6">6</span><span class="stat-label">уулзалт · 2024 (1–7 сар)</span></div>
     </div>
+    <Chart id="meetups-by-year" />
   </section>
 
   <section class="container section-tight">

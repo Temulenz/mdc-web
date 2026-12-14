@@ -410,7 +410,7 @@ function initTicker() {
 function initReveal() {
   const groups = [
     '.section-head', '.project', '.stats .stat', '.row-list li', '.split > *', '.cta-band',
-    '.vm-card', '.values li', '.founder', '.contact-grid > *', '.h2', '.meetup-list', '.prose > *', '.next-project',
+    '.vm-card', '.values li', '.founder', '.contact-grid > *', '.h2', '.meetup-list', '.prose > *', '.next-project', '.chart', '.figure',
   ];
   const els = [];
   groups.forEach((sel) => document.querySelectorAll(sel).forEach((el, i) => {

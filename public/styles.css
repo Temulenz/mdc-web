@@ -670,3 +670,97 @@ body { background: var(--bg); color: var(--text); }
 }
 .project-link:hover .project-media.media-photo::before { transform: scale(1.08) rotate(4deg); }
 .project-media.media-photo > span { display: none; }
+
+/* ==========================================================
+   ИНФОГРАФИК + ЗУРАГ (v7)
+   ========================================================== */
+.media-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.media-list > .wide { grid-column: 1 / -1; }
+.media-section { padding-block: clamp(32px, 4vw, 56px) 0; }
+
+.chart, .figure { margin: 0; }
+.chart {
+  display: flex; flex-direction: column; gap: 22px;
+  padding: clamp(20px, 2.4vw, 32px); border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--line);
+}
+.chart-stats { grid-column: 1 / -1; }
+.chart-head { display: grid; gap: 6px; }
+.chart-title { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
+.chart-desc { color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+.chart-foot { margin-top: auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px;
+  padding-top: 14px; border-top: 1px solid var(--line);
+  font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.chart-dl a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.chart-dl a:hover { text-decoration-color: var(--text); }
+
+/* bar */
+.bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.bar-label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; font-size: 14px; color: var(--muted); }
+.bar-label b { color: var(--text); font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar-label small { color: var(--muted); font-weight: 400; font-size: 12px; }
+.bar-track { height: 10px; border-radius: 99px; background: var(--bg-2); overflow: hidden; }
+.bar-fill { height: 100%; width: var(--w); border-radius: inherit; background: var(--c);
+  box-shadow: 0 0 18px -2px var(--c); transform-origin: left; }
+.bars li:hover .bar-fill { filter: brightness(1.2); }
+
+/* donut */
+.donut-wrap { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.donut { width: min(200px, 100%); flex: 0 0 auto; transform: rotate(-90deg); }
+.donut-bg { fill: none; stroke: var(--bg-2); stroke-width: 16; }
+.donut-arc { fill: none; stroke: var(--c); stroke-width: 16; stroke-linecap: butt;
+  stroke-dasharray: var(--len) var(--gap); stroke-dashoffset: var(--off); }
+.donut text { transform: rotate(90deg); transform-origin: 70px 70px; text-anchor: middle; }
+.donut-num { fill: var(--text); font-size: 24px; font-weight: 800; }
+.donut-sub { fill: var(--muted); font-size: 9px; }
+.legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; flex: 1 1 160px; }
+.legend li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+.legend li::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--c); flex: none; }
+.legend b { margin-left: auto; color: var(--text); }
+
+/* line */
+.line { width: 100%; height: auto; overflow: visible; }
+.line .grid { stroke: var(--line); stroke-width: 1; }
+.line-path { fill: none; stroke: var(--logo-cyan); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 0; }
+.line .pt circle { fill: var(--bg); stroke: var(--logo-cyan); stroke-width: 3; transition: r .2s; }
+.line .pt:hover circle { r: 8; }
+.line .x-lbl { fill: var(--muted); font-size: 12px; text-anchor: middle; }
+
+/* stats */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px; margin: 0; }
+.stat-grid > div { padding-top: 14px; border-top: 2px solid var(--c); }
+.stat-grid dt { font-size: clamp(28px, 3vw, 40px); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+.stat-grid dd { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+
+/* хөдөлгөөн — зөвхөн .reveal (JS) байгаа үед эхлэлийн төлөв */
+.chart.reveal .bar-fill { transform: scaleX(0); transition: transform 1.1s cubic-bezier(.2,.7,.2,1) var(--d); }
+.chart.reveal.is-in .bar-fill { transform: scaleX(1); }
+.chart.reveal .donut-arc { stroke-dasharray: 0 999; transition: stroke-dasharray 1.2s cubic-bezier(.2,.7,.2,1) var(--d); }
+.chart.reveal.is-in .donut-arc { stroke-dasharray: var(--len) var(--gap); }
+.chart.reveal .line-path { stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1); }
+.chart.reveal.is-in .line-path { stroke-dashoffset: 0; }
+
+/* зураг */
+.figure img, .figure-ph { display: block; width: 100%; border-radius: var(--radius); border: 1px solid var(--line); object-fit: cover; }
+.figure-ph {
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 20px;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 14px, rgba(255,255,255,.025) 14px 15px),
+    var(--surface);
+}
+.figure-ph-kind { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--tag); }
+.figure-ph-alt { color: var(--muted); font-size: 14px; line-height: 1.45; max-width: 46ch; }
+.figure figcaption { margin-top: 10px; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+.figure .credit { font-family: var(--mono); font-size: 11.5px; }
+.project-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+@media (max-width: 760px) { .media-list { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .chart.reveal .bar-fill { transform: none; transition: none; }
+  .chart.reveal .donut-arc { stroke-dasharray: var(--len) var(--gap); transition: none; }
+  .chart.reveal .line-path { stroke-dashoffset: 0; transition: none; }
+}
+
+/* файлгүй үед хоосон хайрцаг намхан байна; жинхэнэ зураг ирэхэд ratio-гоо авна */
+.figure.is-empty .figure-ph { aspect-ratio: auto !important; min-height: 200px; }

@@ -5,7 +5,7 @@ const { p } = Astro.props;
 ---
 <article class="project" data-cat={p.data.cat}>
   <a href={`/projects/${p.id}/`} class="project-link">
-    <ProjectCover kind={p.data.cover} />
+    <ProjectCover kind={p.data.cover} image={p.data.coverImage} alt={p.data.short} />
     <div class="project-meta"><span class="project-tag">{p.data.tag}</span><span class="project-period">{p.data.period}</span></div>
     <h3 class="project-title">{p.data.short}</h3>
     <p class="project-desc">{p.data.summary}</p>

@@ -1,0 +1,95 @@
+---
+/* Өгөгдлийн багцаас инфографик зурна (сервер талд SVG/HTML, JS-гүйгээр ч харагдана).
+   Хөдөлгөөн: .chart.is-in болоход баганууд ургаж, дугуй эргэлдэж, шугам зурагдана. */
+import { getEntry } from 'astro:content';
+interface Props { id: string; wide?: boolean; }
+const { id, wide = false } = Astro.props;
+const ds = await getEntry('datasets', id);
+if (!ds) throw new Error(`Өгөгдлийн багц олдсонгүй: src/data/datasets/${id}.json`);
+const { title, description, source, chart, rows } = ds.data;
+
+const COLORS = ['#00E0F0', '#FF00FF', '#FFD040', '#6090FF', '#00F0B4'];
+const fmt = (n: number) => n.toLocaleString('en-US');
+const show = (r: (typeof rows)[number]) => r.display ?? fmt(r.value);
+const max = Math.max(...rows.map((r) => r.value));
+const total = rows.reduce((s, r) => s + r.value, 0);
+
+// donut
+const R = 54, C = 2 * Math.PI * R;
+let acc = 0;
+const arcs = rows.map((r, i) => {
+  const len = (r.value / total) * C;
+  const arc = { len, offset: -acc, color: COLORS[i % COLORS.length], r };
+  acc += len;
+  return arc;
+});
+
+// line
+const W = 600, H = 220, P = 28;
+const pts = rows.map((r, i) => [
+  P + (rows.length === 1 ? (W - 2 * P) / 2 : (i * (W - 2 * P)) / (rows.length - 1)),
+  H - P - (r.value / (max || 1)) * (H - 2 * P),
+]);
+const linePath = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+---
+<figure class:list={['chart', `chart-${chart.type}`, { wide }]} data-dataset={id}>
+  <figcaption class="chart-head">
+    <span class="chart-title">{title}</span>
+    {description && <span class="chart-desc">{description}</span>}
+  </figcaption>
+
+  {chart.type === 'bar' && (
+    <ul class="bars">
+      {rows.map((r, i) => (
+        <li style={`--w:${((r.value / max) * 100).toFixed(2)}%;--c:${COLORS[i % COLORS.length]};--d:${i * 90}ms`}>
+          <div class="bar-label"><span>{r.label}</span><b>{show(r)}{r.note && <small> {r.note}</small>}</b></div>
+          <div class="bar-track"><div class="bar-fill"></div></div>
+        </li>
+      ))}
+    </ul>
+  )}
+
+  {chart.type === 'donut' && (
+    <div class="donut-wrap">
+      <svg class="donut" viewBox="0 0 140 140" role="img" aria-label={rows.map((r) => `${r.label}: ${show(r)}${chart.unit ?? ''}`).join(', ')}>
+        <circle cx="70" cy="70" r={R} class="donut-bg" />
+        {arcs.map((a, i) => (
+          <circle cx="70" cy="70" r={R} class="donut-arc"
+            style={`--len:${a.len.toFixed(2)};--gap:${(C - a.len).toFixed(2)};--off:${a.offset.toFixed(2)};--c:${a.color};--d:${i * 200}ms`} />
+        ))}
+        <text x="70" y="68" class="donut-num">{show(rows[0])}{chart.unit === '%' ? '%' : ''}</text>
+        <text x="70" y="86" class="donut-sub">{rows[0].label}</text>
+      </svg>
+      <ul class="legend">
+        {arcs.map((a) => <li style={`--c:${a.color}`}><span>{a.r.label}</span><b>{show(a.r)}{chart.unit ?? ''}</b></li>)}
+      </ul>
+    </div>
+  )}
+
+  {chart.type === 'line' && (
+    <svg class="line" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={rows.map((r) => `${r.label}: ${show(r)}`).join(', ')}>
+      {[0.25, 0.5, 0.75, 1].map((t) => <line x1={P} x2={W - P} y1={H - P - t * (H - 2 * P)} y2={H - P - t * (H - 2 * P)} class="grid" />)}
+      <path d={linePath} class="line-path" pathLength="1" />
+      {pts.map((p, i) => (
+        <g class="pt"><circle cx={p[0]} cy={p[1]} r="5" /><title>{rows[i].label}: {show(rows[i])}</title>
+          <text x={p[0]} y={H - 6} class="x-lbl">{rows[i].label}</text></g>
+      ))}
+    </svg>
+  )}
+
+  {chart.type === 'stats' && (
+    <dl class="stat-grid">
+      {rows.map((r, i) => (
+        <div style={`--c:${COLORS[i % COLORS.length]}`}>
+          <dt class="stat-num" data-count={r.display ? undefined : r.value}>{show(r)}</dt>
+          <dd>{r.label}</dd>
+        </div>
+      ))}
+    </dl>
+  )}
+
+  <div class="chart-foot">
+    <span>Эх сурвалж: {source}</span>
+    <span class="chart-dl">Өгөгдөл: <a href={`/api/datasets/${id}.json`}>JSON</a> · <a href={`/api/datasets/${id}.csv`}>CSV</a></span>
+  </div>
+</figure>

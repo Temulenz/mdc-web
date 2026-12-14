@@ -1,8 +1,10 @@
 ---
 // Төслийн нүүр зураг — жинхэнэ зураг ирэх хүртэл график
-interface Props { kind: string; }
-const { kind } = Astro.props;
+interface Props { kind: string; image?: string; alt?: string; }
+const { kind, image, alt = '' } = Astro.props;
 ---
+{image && <div class="project-media"><img src={image} alt={alt} loading="lazy" decoding="async" /></div>}
+{!image && <Fragment>
 {kind === 'route' && (
   <div class="project-media media-route">
     <svg viewBox="0 0 400 220" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
@@ -20,3 +22,4 @@ const { kind } = Astro.props;
 )}
 {kind === 'gradient' && <div class="project-media media-photo"></div>}
 {kind === 'gradient2' && <div class="project-media media-photo alt"></div>}
+</Fragment>}

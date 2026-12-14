@@ -15,6 +15,17 @@
 - `public/styles.css`, `public/app.js` — загвар ба хөдөлгөөн
 - `content/` — Drive-аас татсан эх бичвэр (лавлагаа), `backup/` — хуучин хувилбарууд
 
+## Өгөгдлийн сан (back-end)
+Тусдаа сервер/DB байхгүй — **repo доторх файлууд нь өөрөө өгөгдлийн сан**. `npm run build` үед схемээр (`src/content.config.ts`) шалгагдана; алдаатай талбар байвал build унана.
+- **Өгөгдлийн багц** (инфографикийн эх): `src/data/datasets/<id>.json` — `title, description?, source, project?, chart.type (bar|line|donut|stats), chart.unit?, rows[{label, value, display?, note?}]`.
+  **Зөвхөн эх сурвалжид байгаа бодит тоо оруулна. Тоо зохиож болохгүй.**
+- **Төслийн media** (`src/content/projects/<id>.md` frontmatter `media:`) — дарааллаар нь харагдана:
+  - `{ kind: chart, dataset: <id>, wide?: true }` — өгөгдлөөс график зурна (`src/components/Chart.astro`)
+  - `{ kind: image | infographic, alt: "...", src?: "/media/<төсөл>/x.jpg", caption?, credit?, ratio?: "4/5", wide? }` — `src` байхгүй бол "удахгүй" хоосон хайрцаг (`Figure.astro`)
+  - `coverImage: "/media/<төсөл>/cover.jpg"` — картын нүүр зургийг орлоно
+- Зургийн файл: `public/media/<төсөл>/` (одоогоор файл оруулахгүй — хэрэглэгчийн шийдвэр).
+- **API** (статик, build үед үүснэ): `/api/projects.json`, `/api/datasets/index.json`, `/api/datasets/<id>.json`, `/api/datasets/<id>.csv`. График бүрийн доор JSON/CSV татах холбоос автоматаар гарна.
+
 ## Дизайны тогтсон шийдвэр (хэрэглэгч баталсан — бүү өөрчил)
 - Дэвсгэр бараан хар-хөх `#0F1420`. Цагаан/цайвар загвар **хэрэггүй**.
 - Бичвэр: гарчиг цагаан, тайлбар саарал `#A6AEC0`, шошго `#C9CEDB`. **Өнгөт бичвэр хэрэглэхгүй** (шар, ногоон гэх мэт).

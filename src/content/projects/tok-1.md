@@ -7,6 +7,11 @@ period: "2021 · 6–12 сар"
 order: 2
 cover: "network"
 summary: "Төрийн 4 мэдээллийн санг анх удаа холбож, уул уурхайн 3 компанийн 5.8 их наяд ₮-ийн худалдан авалтыг шинжилсэн."
+media:
+  - { kind: chart, dataset: tok1-findings }
+  - { kind: chart, dataset: tok1-databases }
+  - { kind: chart, dataset: tok1-concentration }
+  - { kind: infographic, alt: "ТӨК-ийн худалдан авалтын сүлжээний инфографик", caption: "Нийлүүлэгч компаниуд ба албан тушаалтнуудын холбоо", ratio: "4/5" }
 ---
 
 Туршилтын өгөгдлийн шинжилгээ · 2021 оны 6–12 сар  
