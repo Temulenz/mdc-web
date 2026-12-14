@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import { Card } from '@/components/ui/card';
-import { MessagesSquare, GraduationCap, Trophy, Sprout, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
+import { MessagesSquare, GraduationCap, Trophy, Sprout, ExternalLink } from 'lucide-react';
 import { meetups, meetupDemoAvatar } from '../data/meetups';
 const activities = [
   { icon: MessagesSquare, t: 'Өгөгдөлд төвлөрсөн уулзалт' },
@@ -45,7 +45,7 @@ const slides = Array.from({ length: Math.ceil(meetups.length / cardsPerSlide) },
     </div>
     <div class="meetup-grid" id="meetupGrid" tabindex="0" role="region" aria-labelledby="meetupHeading">
       {slides.map((slide, index) => (
-        <ol class="icon-cards meetup-slide" start={index * cardsPerSlide + 1} aria-label={`${index + 1}-р багц`}>
+        <ol class="icon-cards meetup-slide" id={`meetupSlide-${index + 1}`} start={index * cardsPerSlide + 1} aria-label={`${index + 1}-р багц`}>
           {slide.map((meetup) => (
             <li class="meetup-item">
               <Card className="meetup-card h-full p-6">
@@ -69,16 +69,11 @@ const slides = Array.from({ length: Math.ceil(meetups.length / cardsPerSlide) },
         </ol>
       ))}
     </div>
-    <div class="meetup-slider-track">
-      <div class="meetup-slider-segments" aria-hidden="true">
-        {slides.map((_, index) => <span class={index === 0 ? 'is-current' : undefined}></span>)}
-      </div>
-      <input id="meetupSliderTrack" type="range" min="1" max={slides.length} value="1" aria-label="Уулзалтын багц" aria-controls="meetupGrid" disabled />
-    </div>
-    <div class="meetup-slider-controls" role="group" aria-label="Уулзалтын картыг гүйлгэх">
-      <button type="button" id="meetupPrevious" aria-controls="meetupGrid" aria-label="Өмнөх картууд" disabled><ChevronLeft className="size-4" /></button>
-      <button type="button" id="meetupNext" aria-controls="meetupGrid" aria-label="Дараагийн картууд" disabled><ChevronRight className="size-4" /></button>
-    </div>
+    <nav class="meetup-slider-segments" id="meetupSlideLinks" aria-label="Уулзалтын багц сонгох">
+      {slides.map((_, index) => (
+        <a href={`#meetupSlide-${index + 1}`} aria-label={`${index + 1}-р багц`} aria-current={index === 0 ? 'true' : undefined}></a>
+      ))}
+    </nav>
   </section>
 
   <section class="container section-tight">

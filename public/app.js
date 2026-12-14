@@ -260,11 +260,9 @@ function initNetworks() {
 
 function initMeetups() {
   const grid = document.getElementById('meetupGrid');
-  const track = document.getElementById('meetupSliderTrack');
-  const previous = document.getElementById('meetupPrevious');
-  const next = document.getElementById('meetupNext');
-  if (!grid || !track || !previous || !next) return;
-  const segments = [...track.parentElement.querySelectorAll('.meetup-slider-segments span')];
+  const navigation = document.getElementById('meetupSlideLinks');
+  if (!grid || !navigation) return;
+  const segments = [...navigation.querySelectorAll('a')];
   const lastSlide = segments.length - 1;
   if (lastSlide < 1) return;
   const maxScroll = () => grid.scrollWidth - grid.clientWidth;
@@ -272,26 +270,20 @@ function initMeetups() {
 
   const updateControls = () => {
     const activeSegment = currentSlide();
-    track.disabled = maxScroll() <= 1;
-    track.value = String(activeSegment + 1);
     segments.forEach((segment, index) => {
-      segment.classList.toggle('is-current', index === activeSegment);
-    });
-    previous.disabled = activeSegment === 0;
-    next.disabled = activeSegment === lastSlide;
-  };
-
-  const goToSlide = (index, behavior) => {
-    grid.scrollTo({
-      left: Math.max(0, Math.min(lastSlide, index)) * maxScroll() / lastSlide,
-      behavior,
+      if (index === activeSegment) segment.setAttribute('aria-current', 'true');
+      else segment.removeAttribute('aria-current');
     });
   };
 
-  const arrowMotion = prefersReducedMotion ? 'instant' : 'smooth';
-  previous.addEventListener('click', () => goToSlide(currentSlide() - 1, arrowMotion));
-  next.addEventListener('click', () => goToSlide(currentSlide() + 1, arrowMotion));
-  track.addEventListener('input', () => goToSlide(track.valueAsNumber - 1, 'instant'));
+  segments.forEach((segment, index) => {
+    segment.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      grid.scrollTo({ left: index * maxScroll() / lastSlide, behavior: 'instant' });
+      updateControls();
+    });
+  });
   grid.classList.add('has-slider-track');
   grid.addEventListener('scroll', updateControls, { passive: true });
   window.addEventListener('resize', updateControls);
